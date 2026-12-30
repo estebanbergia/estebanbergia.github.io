@@ -3,75 +3,224 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Esteban Mario Bergia | Economía & Ciencia de Datos</title>
+  <title>Esteban Mario Bergia | Economía, Mercados y Exploración de Datos</title>
   <style>
+    :root {
+      --primary: #1e3a8a;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 820px;
+      max-width: 860px;
       margin: 40px auto;
       padding: 0 20px;
       line-height: 1.6;
-      color: #1f2937;
-      background-color: #f9fafb;
+      color: var(--text);
+      background-color: var(--bg);
     }
     header {
-      border-bottom: 2px solid #1e3a8a;
-      padding-bottom: 16px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 18px;
       margin-bottom: 28px;
+      flex-wrap: wrap;
     }
-    h1 { margin: 0; color: #111827; }
-    h2 { color: #1e3a8a; margin-top: 28px; border-bottom: 1px solid #d1d5db; padding-bottom: 4px; }
-    .subtitle { color: #4b5563; margin-top: 6px; font-size: 1.05rem; }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background-color: #dbeafe;
+      flex-shrink: 0;
+    }
+    .header-info { flex: 1; min-width: 240px; }
+    h1 { margin: 0; color: #111827; font-size: 1.75rem; }
+    h2 {
+      color: var(--primary);
+      margin-top: 28px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 4px;
+      font-size: 1.2rem;
+    }
+    .subtitle { color: var(--muted); margin: 4px 0 8px; font-size: 1rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 8px; }
     .links a {
       margin-right: 14px;
       color: #1d4ed8;
       text-decoration: none;
       font-weight: 500;
+      font-size: 0.95rem;
     }
     .links a:hover { text-decoration: underline; }
     .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .period { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tag {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Esteban Mario Bergia</h1>
-    <p class="subtitle">Licenciado en Economía (UNR) | Maestrando en Minería de Datos (UTN) | Operador Bursátil</p>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank">LinkedIn</a>
-      <a href="mailto:estebanbergia22@hotmail.com">Contacto</a>
-      <!-- Reemplace # por el enlace a su CV en PDF cuando lo suba al repositorio -->
-      <a href="#">Descargar CV (PDF)</a>
+    <!-- Suba su foto de perfil como perfil.jpg en la raíz del repositorio -->
+    <img class="avatar" src="perfil.jpg" alt="Foto de perfil de Esteban Mario Bergia" />
+    <div class="header-info">
+      <h1>Esteban Mario Bergia</h1>
+      <p class="subtitle">Licenciado en Economía (UNR) | Maestrando en Minería de Datos (UTN) | Operador Bursátil</p>
+      <p class="meta">Rosario, Santa Fe, Argentina · 3413100601 · estebanbergia22@hotmail.com</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:estebanbergia22@hotmail.com">Correo</a>
+        <a href="cv_esteban_mario_bergia_bcra.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+      </div>
     </div>
   </header>
 
   <section>
-    <h2>Perfil</h2>
+    <h2>Perfil Analítico</h2>
     <p>
       Economista con experiencia en operatoria bursátil y formación de posgrado en minería y exploración de datos.
-      Enfoque analítico en mercados financieros, econometría aplicada y programación estadística en R.
+      Orientado al análisis cuantitativo, mercados de capitales, derivados, econometría aplicada y programación
+      estadística en R, con participación en equipos multidisciplinarios de alta exigencia.
     </p>
-  </section>
-
-  <section>
-    <h2>Tesis e Investigaciones</h2>
-    <div class="card">
-      <strong>Tesis de Grado — Licenciatura en Economía (UNR)</strong>
-      <p>Breve resumen del tema, metodología empleada y fuentes de datos públicas. <em>[Enlace al PDF / repositorio]</em></p>
+    <div class="tags">
+      <span class="tag">R / Exploración de Datos</span>
+      <span class="tag">Mercados de Capitales</span>
+      <span class="tag">Derivados y Cobertura</span>
+      <span class="tag">Minería de Datos</span>
+      <span class="tag">Inglés B2</span>
+      <span class="tag">Alemán B2</span>
     </div>
   </section>
 
   <section>
-    <h2>Proyectos de Datos y Mercados (R)</h2>
+    <h2>Experiencia Profesional</h2>
     <div class="card">
-      <strong>Análisis Exploratorio de Series Temporales</strong>
-      <p>Espacio reservado para notebooks, visualizaciones reproducibles y scripts en R sobre datos públicos (BCRA, INDEC, mercados).</p>
+      <div class="card-header">
+        <strong>Operador Bursátil — Creva</strong>
+        <span class="period">Enero 2026 – Actualidad</span>
+      </div>
+      <p>
+        Ejecución y seguimiento operativo en mercados financieros; análisis de cotizaciones, liquidez y gestión de
+        órdenes bajo criterios de control de riesgo.
+      </p>
     </div>
   </section>
+
+  <section>
+    <h2>Formación Académica</h2>
+    <div class="card">
+      <div class="card-header">
+        <strong>Maestría en Minería de Datos</strong>
+        <span class="period">2026 – Actualidad</span>
+      </div>
+      <p>Universidad Tecnológica Nacional (UTN).</p>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <strong>Licenciatura en Economía</strong>
+        <span class="period">2020 – 2025</span>
+      </div>
+      <p>Universidad Nacional de Rosario (UNR).</p>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <strong>Bachiller en Economía y Administración</strong>
+        <span class="period">2014 – 2018</span>
+      </div>
+      <p>EESOPI N.º 3086 Colegio San Ramón Nonato.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tesis, Proyectos y Competencias</h2>
+    <div class="card">
+      <div class="card-header">
+        <strong>NASA Space Apps Challenge — Equipo Tronador</strong>
+        <span class="period">Octubre – Diciembre 2026</span>
+      </div>
+      <p>
+        Participación en hackatón de alta competitividad local e internacional junto a ingenieros y licenciados de
+        múltiples ramas; desarrollo de simulador interactivo de misión/hábitat en Marte basado en datos abiertos.
+      </p>
+      <p>
+        <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer">Demo del simulador</a> ·
+        <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">Nota en La Capital</a>
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <strong>Tesis de Grado y Trabajos de Maestría (Repositorio)</strong>
+        <span class="period">En carga</span>
+      </div>
+      <p>
+        Espacio destinado a publicar resúmenes ejecutivos, metodología econométrica/estadística, archivos PDF y
+        scripts reproducibles en R de la Licenciatura (UNR) y de la Maestría (UTN).
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <strong>Investigaciones Corrientes y Exploración de Datos</strong>
+        <span class="period">Continuo</span>
+      </div>
+      <p>
+        Notas técnicas y análisis exploratorios sobre series públicas (macroeconomía, mercados financieros y cadenas
+        agroindustriales).
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Capacitación Especializada e Idiomas</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Economía Espacial — CONAE</strong> (Ago.–Nov. 2025): Diseño y validación analítica de modelos de negocio.</li>
+        <li><strong>Programa de Formación — Bolsa de Comercio de Rosario (BCR)</strong> (May.–Nov. 2025): Mercados de capitales, derivados, coberturas, comercialización de granos/ganadería, finanzas cuantitativas y securitización (3 etapas aprobadas).</li>
+        <li><strong>Programa de Formación en Mercados de Capitales — Rosental Inversiones &amp; BCR</strong> (Abr.–May. 2025): Renta fija/variable, FCI, fideicomisos y <em>backoffice</em>.</li>
+        <li><strong>Idiomas:</strong> Inglés nivel B2 (ECCE, Cambridge, 2019) y Alemán nivel B2 (Goethe-Institut Rosario, 2018–2021).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    Portafolio técnico alojado en GitHub Pages · Datos de referencia actualizados a diciembre de 2026.
+  </footer>
 </body>
 </html>
