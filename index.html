@@ -196,40 +196,20 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: clamp(24px, 3.5vw, 48px) clamp(20px, 4vw, 56px) 64px;
+      padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) 72px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: clamp(36px, 5vw, 60px);
     }
 
-    /* Hero editorial con brillo animado */
+    /* Hero editorial sin recuadro exterior */
     .hero-editorial {
       position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.72fr);
       gap: clamp(24px, 4vw, 56px);
       align-items: center;
-      background: linear-gradient(125deg, var(--blanco) 0%, var(--crema) 100%);
-      border: 1px solid var(--borde);
-      border-radius: 26px;
-      padding: clamp(28px, 4vw, 52px);
-      box-shadow: var(--sombra);
-      overflow: hidden;
-    }
-
-    .hero-editorial::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
-      transform: translateX(-120%);
-      animation: shimmerSweep 7.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes shimmerSweep {
-      0%, 70% { transform: translateX(-120%); }
-      100% { transform: translateX(140%); }
+      padding: clamp(8px, 1.5vw, 20px) 0;
     }
 
     .eyebrow {
@@ -294,13 +274,13 @@
       box-shadow: 0 30px 60px -18px rgba(15, 41, 82, 0.44);
     }
 
-    /* Secciones */
+    /* Secciones sin recuadro contenedor exterior */
     .section-panel {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--borde);
-      border-radius: 22px;
-      padding: clamp(24px, 3vw, 36px);
-      box-shadow: var(--sombra);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 0.6s ease, transform 0.6s ease;
@@ -316,11 +296,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 0 0 20px;
+      margin: 0 0 22px;
       padding-bottom: 12px;
       border-bottom: 2px solid var(--crema-oscuro);
       color: var(--azul-marino);
-      font-size: 1.32rem;
+      font-size: 1.38rem;
     }
 
     .badge {
@@ -345,12 +325,14 @@
       gap: 18px;
     }
 
+    /* Ítems individuales con tarjeta */
     .card {
       position: relative;
-      background: linear-gradient(180deg, var(--blanco) 0%, var(--crema) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 243, 234, 0.96) 100%);
       border: 1px solid var(--borde);
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 28px -20px rgba(15, 41, 82, 0.28);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       transform-style: preserve-3d;
     }
@@ -413,7 +395,7 @@
       font-size: 0.95rem;
     }
 
-    /* Grilla de contacto tipo imagen_4 */
+    /* Grilla de contacto */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -421,7 +403,7 @@
     }
 
     .contact-tile {
-      background: var(--blanco);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--borde);
       border-radius: 18px;
       padding: 22px 26px;
@@ -430,7 +412,7 @@
       flex-direction: column;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 10px 26px -18px rgba(15, 41, 82, 0.25);
+      box-shadow: 0 12px 28px -20px rgba(15, 41, 82, 0.28);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
