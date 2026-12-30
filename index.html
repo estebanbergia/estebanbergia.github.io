@@ -6,17 +6,17 @@
   <title>Esteban Mario Bergia | Economía, Mercados y Exploración de Datos</title>
   <style>
     :root {
-      --azul-profundo: #0f2952;
-      --azul-marino: #1a3f7a;
+      --azul-barra: #0f2952;
+      --azul-marino: #13294b;
       --azul-acento: #2563eb;
       --azul-claro: #dbeafe;
       --crema: #f7f3ea;
-      --crema-oscuro: #ece5d5;
+      --crema-oscuro: #eae2d0;
       --blanco: #ffffff;
       --texto: #0f172a;
       --texto-suave: #475569;
-      --borde: rgba(15, 41, 82, 0.14);
-      --sombra: 0 14px 36px -14px rgba(15, 41, 82, 0.22);
+      --borde: rgba(15, 41, 82, 0.15);
+      --sombra: 0 18px 42px -18px rgba(15, 41, 82, 0.24);
     }
 
     * { box-sizing: border-box; }
@@ -28,14 +28,14 @@
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--texto);
       background:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 42%),
-        radial-gradient(circle at 88% 22%, rgba(236, 229, 213, 0.85), transparent 48%),
-        linear-gradient(180deg, var(--crema) 0%, var(--blanco) 45%, var(--crema) 100%);
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 18%, rgba(234, 226, 208, 0.85), transparent 48%),
+        linear-gradient(180deg, var(--crema) 0%, var(--blanco) 42%, var(--crema) 100%);
       min-height: 100vh;
       overflow-x: clip;
     }
 
-    /* Capa de efectos especiales: grilla cuantitativa + luz reactiva */
+    /* Capa de efectos visuales */
     .fx-canvas {
       position: fixed;
       inset: 0;
@@ -43,7 +43,7 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.48;
+      opacity: 0.45;
     }
 
     .cursor-spotlight {
@@ -55,284 +55,256 @@
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 1;
-      transition: opacity 0.25s ease;
     }
 
-    /* Barra superior de ancho completo */
-    .topbar {
+    /* Franja superior azul + barra de navegación estilo referencia */
+    .top-stripe {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
+      background: var(--azul-barra);
+      padding-top: 4px;
+      box-shadow: 0 6px 24px rgba(15, 41, 82, 0.12);
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
-      background: rgba(255, 255, 255, 0.86);
       border-bottom: 1px solid var(--borde);
-      padding: 12px clamp(20px, 4vw, 56px);
+      padding: 14px clamp(20px, 4vw, 56px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
       font-weight: 700;
-      color: var(--azul-profundo);
+      color: var(--azul-marino);
+      text-decoration: none;
       letter-spacing: 0.02em;
+      font-size: 1rem;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--azul-acento), #60a5fa);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
     }
 
     .nav-links {
       display: flex;
+      align-items: center;
+      gap: 22px;
       flex-wrap: wrap;
-      gap: 6px;
     }
 
     .nav-links a {
       text-decoration: none;
-      color: var(--azul-profundo);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 999px;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      color: var(--texto-suave);
+      font-size: 0.96rem;
+      font-weight: 500;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
     .nav-links a:hover {
-      background: var(--azul-profundo);
-      color: var(--crema);
+      color: var(--azul-marino);
       transform: translateY(-1px);
     }
 
-    /* Layout de ancho completo aprovechando todo el viewport */
-    .workspace {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: none;
-      padding: clamp(20px, 3vw, 36px) clamp(20px, 4vw, 56px) 56px;
-      display: grid;
-      grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
-      gap: clamp(22px, 3vw, 40px);
-      align-items: start;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    /* Columna lateral fija (perfil + fotografía + métricas) */
-    .sidebar {
-      position: sticky;
-      top: 78px;
-      background: linear-gradient(165deg, var(--azul-profundo) 0%, var(--azul-marino) 100%);
-      color: var(--blanco);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--sombra);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    /* Selector doble EN / ES */
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--borde);
+      border-radius: 999px;
       overflow: hidden;
+      background: var(--blanco);
     }
 
-    .sidebar::before {
-      content: "";
-      position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(247, 243, 234, 0.22), transparent 70%);
-      pointer-events: none;
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--texto-suave);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .avatar-wrap {
-      position: relative;
-      width: 168px;
-      height: 204px;
-      margin: 0 auto 20px;
-      border-radius: 18px;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--crema), #93c5fd, var(--crema-oscuro));
-      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.28);
-    }
-
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 18%;
-      border-radius: 15px;
-      display: block;
-      background: var(--crema);
-    }
-
-    .sidebar h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      line-height: 1.2;
-      text-align: center;
+    .lang-btn.active {
+      background: var(--azul-marino);
       color: var(--blanco);
     }
 
-    .role-tag {
-      margin: 10px 0 18px;
-      text-align: center;
-      color: var(--crema);
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-
-    .contact-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(247, 243, 234, 0.22);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 0.88rem;
-      line-height: 1.65;
-      color: var(--crema);
-      margin-bottom: 18px;
-    }
-
-    .contact-box a {
-      color: var(--blanco);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .cta-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn {
+    .btn-contact {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.88rem;
+      background: var(--azul-marino);
+      color: var(--blanco);
       text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 20px;
+      border-radius: 999px;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .btn-crema {
-      background: var(--crema);
-      color: var(--azul-profundo);
+    .btn-contact:hover {
+      background: var(--azul-acento);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(19, 41, 75, 0.22);
     }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--blanco);
-      border: 1px solid rgba(255, 255, 255, 0.36);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Columna principal de contenido */
-    .main-content {
+    /* Contenedor de ancho completo */
+    .page-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(24px, 3.5vw, 48px) clamp(20px, 4vw, 56px) 64px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 28px;
     }
 
-    .hero-banner {
-      position: relative;
-      background: linear-gradient(120deg, var(--blanco) 0%, var(--crema) 100%);
+    /* Hero editorial de ancho completo (texto a la izquierda, foto a la derecha) */
+    .hero-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.72fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      background: linear-gradient(125deg, var(--blanco) 0%, var(--crema) 100%);
       border: 1px solid var(--borde);
-      border-radius: 22px;
-      padding: clamp(24px, 3.2vw, 38px);
+      border-radius: 26px;
+      padding: clamp(28px, 4vw, 52px);
       box-shadow: var(--sombra);
       overflow: hidden;
     }
 
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      inset: auto -40px -60px auto;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(26, 63, 122, 0.14), transparent 70%);
-      pointer-events: none;
-    }
-
     .eyebrow {
-      display: inline-block;
-      background: var(--azul-profundo);
-      color: var(--crema);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 5px 12px;
+      color: var(--azul-acento);
+      margin-bottom: 14px;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--texto);
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      margin: 22px 0 12px;
+      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+      line-height: 1.65;
+      color: var(--texto-suave);
+      max-width: 62ch;
+    }
+
+    .hero-location {
+      margin: 0 0 24px;
+      font-size: 0.95rem;
+      color: var(--azul-marino);
+      font-weight: 600;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      background: var(--azul-marino);
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .hero-banner h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
-      color: var(--azul-profundo);
-      line-height: 1.2;
+    .btn-primary:hover {
+      background: var(--azul-acento);
+      transform: translateY(-2px);
     }
 
-    .hero-banner p {
-      margin: 0 0 20px;
-      color: var(--texto-suave);
-      font-size: 1.02rem;
-      max-width: 78ch;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .kpi {
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 999px;
       background: var(--blanco);
+      color: var(--azul-marino);
       border: 1px solid var(--borde);
-      border-left: 4px solid var(--azul-acento);
-      border-radius: 14px;
-      padding: 14px 16px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .kpi:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(15, 41, 82, 0.12);
+    .btn-secondary:hover {
+      border-color: var(--azul-acento);
+      transform: translateY(-2px);
     }
 
-    .kpi strong {
+    .hero-photo-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--crema-oscuro);
+      border: 3px solid var(--blanco);
+      box-shadow: 0 24px 48px -18px rgba(15, 41, 82, 0.35);
+      aspect-ratio: 4 / 5;
+      max-height: 540px;
+      width: 100%;
+    }
+
+    .hero-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
       display: block;
-      font-size: 1.12rem;
-      color: var(--azul-profundo);
+      transition: transform 0.5s ease;
     }
 
-    .kpi span {
-      font-size: 0.84rem;
-      color: var(--texto-suave);
+    .hero-photo-card:hover img {
+      transform: scale(1.03);
     }
 
+    /* Secciones de ancho completo */
     .section-panel {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--borde);
       border-radius: 22px;
-      padding: clamp(22px, 2.8vw, 32px);
+      padding: clamp(24px, 3vw, 36px);
       box-shadow: var(--sombra);
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
     .section-panel.visible {
@@ -345,38 +317,47 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 0 0 18px;
-      padding-bottom: 10px;
+      margin: 0 0 20px;
+      padding-bottom: 12px;
       border-bottom: 2px solid var(--crema-oscuro);
-      color: var(--azul-profundo);
-      font-size: 1.28rem;
+      color: var(--azul-marino);
+      font-size: 1.32rem;
+    }
+
+    .badge {
+      background: var(--azul-claro);
+      color: var(--azul-marino);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .card {
-      position: relative;
       background: linear-gradient(180deg, var(--blanco) 0%, var(--crema) 100%);
       border: 1px solid var(--borde);
       border-radius: 16px;
-      padding: 18px 20px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
       border-color: var(--azul-acento);
-      box-shadow: 0 16px 30px rgba(15, 41, 82, 0.14);
+      box-shadow: 0 16px 32px rgba(15, 41, 82, 0.14);
     }
 
     .card-top {
@@ -385,29 +366,20 @@
       align-items: baseline;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .card-title {
       font-weight: 700;
-      color: var(--azul-profundo);
-      font-size: 1.04rem;
-    }
-
-    .badge {
-      background: var(--azul-claro);
-      color: var(--azul-profundo);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      color: var(--azul-marino);
+      font-size: 1.05rem;
     }
 
     .card p {
       margin: 6px 0 0;
       color: var(--texto-suave);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
     }
 
     .card a {
@@ -418,49 +390,33 @@
 
     .card a:hover { text-decoration: underline; }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .chip {
-      background: var(--crema);
-      color: var(--azul-profundo);
-      border: 1px solid var(--borde);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
     ul.clean-list {
-      margin: 0;
+      margin: 8px 0 0;
       padding-left: 18px;
       display: grid;
       gap: 10px;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
     }
 
     footer {
-      grid-column: 1 / -1;
       text-align: center;
-      background: var(--azul-profundo);
+      background: var(--azul-marino);
       color: var(--crema);
       border-radius: 18px;
       padding: 18px 24px;
       font-size: 0.9rem;
     }
 
-    @media (max-width: 1100px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1024px) {
+      .hero-editorial { grid-template-columns: 1fr; }
+      .hero-photo-card { max-width: 380px; margin: 0 auto; }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 900px) {
-      .workspace { grid-template-columns: 1fr; }
-      .sidebar { position: static; }
+    @media (max-width: 720px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; }
     }
   </style>
 </head>
@@ -468,195 +424,292 @@
   <canvas class="fx-canvas" id="dataGridCanvas" aria-hidden="true"></canvas>
   <div class="cursor-spotlight" id="spotlight" aria-hidden="true"></div>
 
-  <nav class="topbar" aria-label="Navegación principal">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>BERGIA · ECONOMÍA &amp; DATA</span>
-    </div>
-    <div class="nav-links">
-      <a href="#experiencia">Experiencia</a>
-      <a href="#formacion">Formación</a>
-      <a href="#proyectos">Tesis y Proyectos</a>
-      <a href="#capacitacion">Capacitación</a>
-    </div>
-  </nav>
+  <div class="top-stripe">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a href="#sobre-mi" class="brand">Esteban Bergia</a>
 
-  <div class="workspace">
-    <aside class="sidebar">
-      <div class="avatar-wrap">
-        <img src="WhatsApp Image 2026-12-12 at 11.29.47.jpeg" alt="Esteban Mario Bergia" />
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a>
+          <a href="#experiencia" data-i18n="nav_exp">Experiencia</a>
+          <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+          <a href="#escritura" data-i18n="nav_writing">Escritura</a>
+          <a href="#contacto" data-i18n="nav_contact_link">Contacto</a>
+        </div>
+
+        <div class="nav-actions">
+          <div class="lang-toggle" role="group" aria-label="Selector de idioma">
+            <button type="button" class="lang-btn" id="btn-en" data-lang="en">EN</button>
+            <button type="button" class="lang-btn active" id="btn-es" data-lang="es">ES</button>
+          </div>
+          <a href="#contacto" class="btn-contact" data-i18n="btn_contact">Contactar</a>
+        </div>
       </div>
-      <h1>Esteban Mario Bergia</h1>
-      <p class="role-tag">Lic. en Economía (UNR) · Maestrando en Minería de Datos (UTN)</p>
+    </nav>
+  </div>
 
-      <div class="contact-box">
-        <div><strong>Ubicación:</strong> Rosario, Santa Fe, Argentina</div>
-        <div><strong>Teléfono:</strong> 3413100601</div>
-        <div><strong>Email:</strong> <a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a></div>
-        <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">esteban-bergia</a></div>
-      </div>
-
-      <div class="cta-group">
-        <a class="btn btn-crema" href="cv_esteban_mario_bergia_bcra.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <section class="hero-banner visible">
-        <span class="eyebrow">Portafolio Cuantitativo &amp; Reproducible</span>
-        <h2>Análisis Económico, Mercados de Capitales y Exploración de Datos</h2>
-        <p>
-          Economista con experiencia en operatoria bursátil y formación de posgrado en minería de datos.
-          Enfoque en exploración estadística en R, mercados de derivados, cobertura y desarrollo de soluciones
-          analíticas en entornos multidisciplinarios de alta exigencia.
+  <div class="page-shell">
+    <section id="sobre-mi" class="hero-editorial">
+      <div>
+        <div class="eyebrow" data-i18n="hero_eyebrow">ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS</div>
+        <h1 class="hero-name">Esteban<br />Mario<br />Bergia</h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil
+          en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.
         </p>
-
-        <div class="kpi-grid">
-          <div class="kpi">
-            <strong>R &amp; EDA</strong>
-            <span>Exploración y modelado</span>
-          </div>
-          <div class="kpi">
-            <strong>Creva</strong>
-            <span>Operador Bursátil (2026)</span>
-          </div>
-          <div class="kpi">
-            <strong>NASA Space Apps</strong>
-            <span>Equipo Tronador</span>
-          </div>
-          <div class="kpi">
-            <strong>B2 / B2</strong>
-            <span>Inglés y Alemán</span>
-          </div>
+        <p class="hero-location" data-i18n="hero_location">Rosario, Santa Fe, Argentina · R · Mercados · Minería de Datos</p>
+        <div class="hero-cta-row">
+          <a href="#experiencia" class="btn-primary" data-i18n="btn_exp">Experiencia</a>
+          <a href="mailto:estebanbergia22@hotmail.com" class="btn-secondary">estebanbergia22@hotmail.com</a>
+          <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn</a>
         </div>
+      </div>
 
-        <div class="chips">
-          <span class="chip">R / Estadística Aplicada</span>
-          <span class="chip">Mercados de Capitales</span>
-          <span class="chip">Derivados y Cobertura</span>
-          <span class="chip">Minería de Datos</span>
-          <span class="chip">Econometría</span>
-        </div>
-      </section>
+      <div class="hero-photo-card">
+        <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg" alt="Esteban Mario Bergia" />
+      </div>
+    </section>
 
-      <section id="experiencia" class="section-panel">
-        <h2 class="section-title">Experiencia Profesional <span class="badge">Activa</span></h2>
-        <div class="card">
+    <section id="experiencia" class="section-panel">
+      <h2 class="section-title">
+        <span data-i18n="sec_exp">Experiencia y Formación</span>
+        <span class="badge">UNR · UTN · Creva</span>
+      </h2>
+      <div class="grid-2">
+        <article class="card">
           <div class="card-top">
-            <span class="card-title">Operador Bursátil — Creva</span>
-            <span class="badge">Ene. 2026 – Actualidad</span>
+            <span class="card-title" data-i18n="exp_role">Operador Bursátil — Creva</span>
+            <span class="badge" data-i18n="exp_date">Ene. 2026 – Actualidad</span>
           </div>
-          <p>
-            Ejecución y seguimiento operativo en mercados financieros; análisis de cotizaciones, liquidez y
-            gestión de órdenes bajo criterios de control de riesgo.
+          <p data-i18n="exp_desc">
+            Ejecución y seguimiento operativo en mercados financieros; análisis de cotizaciones, liquidez y gestión de
+            órdenes bajo criterios de control de riesgo.
           </p>
-        </div>
-      </section>
+        </article>
 
-      <section id="formacion" class="section-panel">
-        <h2 class="section-title">Formación Académica <span class="badge">UNR · UTN</span></h2>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-top">
-              <span class="card-title">Maestría en Minería de Datos</span>
-              <span class="badge">2026 – Act.</span>
-            </div>
-            <p>Universidad Tecnológica Nacional (UTN). Profundización en extracción de conocimiento, exploración y modelado.</p>
-          </article>
-          <article class="card">
-            <div class="card-top">
-              <span class="card-title">Licenciatura en Economía</span>
-              <span class="badge">2020 – 2025</span>
-            </div>
-            <p>Universidad Nacional de Rosario (UNR). Base macroeconómica, microeconómica, financiera y estadística en R.</p>
-          </article>
-          <article class="card">
-            <div class="card-top">
-              <span class="card-title">Bachiller en Economía y Adm.</span>
-              <span class="badge">2014 – 2018</span>
-            </div>
-            <p>EESOPI N.º 3086 Colegio San Ramón Nonato.</p>
-          </article>
-        </div>
-      </section>
+        <article class="card">
+          <div class="card-top">
+            <span class="card-title" data-i18n="edu_master">Maestría en Minería de Datos — UTN</span>
+            <span class="badge" data-i18n="edu_master_date">2026 – Actualidad</span>
+          </div>
+          <p data-i18n="edu_master_desc">
+            Formación de posgrado enfocada en exploración de datos, modelado estadístico y programación en R.
+          </p>
+        </article>
 
-      <section id="proyectos" class="section-panel">
-        <h2 class="section-title">Tesis, Proyectos y Competencias <span class="badge">GitHub</span></h2>
-        <div class="grid-3">
-          <article class="card">
-            <div class="card-top">
-              <span class="card-title">NASA Space Apps — Tronador</span>
-              <span class="badge">Oct.–Dic. 2026</span>
-            </div>
-            <p>
-              Hackatón de alta competitividad local e internacional junto a ingenieros y licenciados de múltiples ramas;
-              simulador interactivo basado en datos abiertos.
-            </p>
-            <p>
-              <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer">Demo</a> ·
-              <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">La Capital</a>
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-top">
-              <span class="card-title">Tesis de Grado y Maestría</span>
-              <span class="badge">Repositorio</span>
-            </div>
-            <p>
-              Espacio reservado para resúmenes ejecutivos, especificaciones metodológicas, documentos PDF y scripts
-              reproducibles de la UNR y la UTN.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-top">
-              <span class="card-title">Investigaciones Corrientes</span>
-              <span class="badge">Continuo</span>
-            </div>
-            <p>
-              Notas técnicas y análisis exploratorios en R sobre series públicas, mercados financieros y cadenas
-              productivas.
-            </p>
-          </article>
-        </div>
-      </section>
+        <article class="card">
+          <div class="card-top">
+            <span class="card-title" data-i18n="edu_degree">Licenciatura en Economía — UNR</span>
+            <span class="badge">2020 – 2025</span>
+          </div>
+          <p data-i18n="edu_degree_desc">
+            Universidad Nacional de Rosario. Formación en análisis macroeconómico, finanzas, econometría y estadística en R.
+          </p>
+        </article>
 
-      <section id="capacitacion" class="section-panel">
-        <h2 class="section-title">Capacitación Especializada e Idiomas</h2>
-        <div class="grid-2">
-          <article class="card">
-            <span class="card-title">Programas Técnicos y de Mercados</span>
-            <ul class="clean-list">
-              <li><strong>CONAE (Ago.–Nov. 2025):</strong> Economía Espacial; diseño y validación analítica de modelos de negocio.</li>
-              <li><strong>Bolsa de Comercio de Rosario (May.–Nov. 2025):</strong> Mercados de capitales, derivados, coberturas, granos/ganadería, finanzas cuantitativas y securitización (3 etapas aprobadas).</li>
-              <li><strong>Rosental Inversiones &amp; BCR (Abr.–May. 2025):</strong> Renta fija/variable, FCI, fideicomisos y <em>backoffice</em>.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <span class="card-title">Idiomas Certificados</span>
-            <ul class="clean-list">
-              <li><strong>Inglés — Nivel B2:</strong> Examination for the Certificate of Competency in English (ECCE, Cambridge, 2019).</li>
-              <li><strong>Alemán — Nivel B2:</strong> Goethe-Institut Rosario (2018–2021).</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-    </main>
+        <article class="card">
+          <div class="card-top">
+            <span class="card-title" data-i18n="edu_cap">Capacitación e Idiomas</span>
+            <span class="badge">BCR · CONAE · B2</span>
+          </div>
+          <ul class="clean-list">
+            <li data-i18n="cap_1">Bolsa de Comercio de Rosario (3 etapas aprobadas): derivados, coberturas y finanzas cuantitativas.</li>
+            <li data-i18n="cap_2">CONAE: Economía Espacial. Rosental Inversiones &amp; BCR: Mercados de Capitales.</li>
+            <li data-i18n="cap_3">Idiomas: Inglés B2 (ECCE, Cambridge) y Alemán B2 (Goethe-Institut Rosario).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section-panel">
+      <h2 class="section-title">
+        <span data-i18n="sec_projects">Proyectos y Tesis</span>
+        <span class="badge">GitHub Pages</span>
+      </h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-top">
+            <span class="card-title">NASA Space Apps — Tronador</span>
+            <span class="badge">2026</span>
+          </div>
+          <p data-i18n="proj_tronador">
+            Hackatón de alta competitividad local e internacional junto a ingenieros y licenciados de múltiples ramas;
+            simulador interactivo basado en datos abiertos.
+          </p>
+          <p>
+            <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer">Demo</a> ·
+            <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">La Capital</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-title" data-i18n="proj_thesis_title">Tesis de Grado y Maestría</span>
+            <span class="badge" data-i18n="badge_repo">Repositorio</span>
+          </div>
+          <p data-i18n="proj_thesis_desc">
+            Espacio reservado para resúmenes ejecutivos, metodología econométrica, archivos PDF y scripts reproducibles en R.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-title" data-i18n="proj_eda_title">Exploración de Datos en R</span>
+            <span class="badge" data-i18n="badge_cont">Continuo</span>
+          </div>
+          <p data-i18n="proj_eda_desc">
+            Análisis exploratorio de series públicas, mercados financieros, derivados y cadenas agroindustriales.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="escritura" class="section-panel">
+      <h2 class="section-title">
+        <span data-i18n="sec_writing">Escritura e Investigaciones Corrientes</span>
+        <span class="badge">Working Notes</span>
+      </h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="card-title" data-i18n="wr_1_title">Notas de Coyuntura y Mercados</span>
+          <p data-i18n="wr_1_desc">
+            Publicaciones técnicas breves sobre liquidez, curva de rendimientos, coberturas y dinámica de precios.
+          </p>
+        </article>
+        <article class="card">
+          <span class="card-title" data-i18n="wr_2_title">Documentación Reproducible</span>
+          <p data-i18n="wr_2_desc">
+            Cuadernos y reportes con trazabilidad metodológica para investigaciones de la carrera y la maestría.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" class="section-panel">
+      <h2 class="section-title">
+        <span data-i18n="sec_contact">Contacto</span>
+        <span class="badge">Rosario · Argentina</span>
+      </h2>
+      <div class="card">
+        <p>
+          <strong>Email:</strong> <a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a> ·
+          <strong>Tel.:</strong> 3413100601 ·
+          <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">linkedin.com/in/esteban-bergia/</a>
+        </p>
+      </div>
+    </section>
 
     <footer>
-      Portafolio técnico en GitHub Pages · Paleta Blanco, Azul y Crema · Datos de referencia actualizados a diciembre de 2026.
+      Esteban Mario Bergia · Portafolio técnico en GitHub Pages · Paleta Blanco, Azul y Crema.
     </footer>
   </div>
 
   <script>
-    // Efecto spotlight reactivo al cursor
+    const translations = {
+      es: {
+        nav_about: "Sobre mí",
+        nav_exp: "Experiencia",
+        nav_projects: "Proyectos",
+        nav_writing: "Escritura",
+        nav_contact_link: "Contacto",
+        btn_contact: "Contactar",
+        hero_eyebrow: "ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS",
+        hero_desc: "Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.",
+        hero_location: "Rosario, Santa Fe, Argentina · R · Mercados · Minería de Datos",
+        btn_exp: "Experiencia",
+        sec_exp: "Experiencia y Formación",
+        exp_role: "Operador Bursátil — Creva",
+        exp_date: "Ene. 2026 – Actualidad",
+        exp_desc: "Ejecución y seguimiento operativo en mercados financieros; análisis de cotizaciones, liquidez y gestión de órdenes bajo criterios de control de riesgo.",
+        edu_master: "Maestría en Minería de Datos — UTN",
+        edu_master_date: "2026 – Actualidad",
+        edu_master_desc: "Formación de posgrado enfocada en exploración de datos, modelado estadístico y programación en R.",
+        edu_degree: "Licenciatura en Economía — UNR",
+        edu_degree_desc: "Universidad Nacional de Rosario. Formación en análisis macroeconómico, finanzas, econometría y estadística en R.",
+        edu_cap: "Capacitación e Idiomas",
+        cap_1: "Bolsa de Comercio de Rosario (3 etapas aprobadas): derivados, coberturas y finanzas cuantitativas.",
+        cap_2: "CONAE: Economía Espacial. Rosental Inversiones & BCR: Mercados de Capitales.",
+        cap_3: "Idiomas: Inglés B2 (ECCE, Cambridge) y Alemán B2 (Goethe-Institut Rosario).",
+        sec_projects: "Proyectos y Tesis",
+        proj_tronador: "Hackatón de alta competitividad local e internacional junto a ingenieros y licenciados de múltiples ramas; simulador interactivo basado en datos abiertos.",
+        proj_thesis_title: "Tesis de Grado y Maestría",
+        badge_repo: "Repositorio",
+        proj_thesis_desc: "Espacio reservado para resúmenes ejecutivos, metodología econométrica, archivos PDF y scripts reproducibles en R.",
+        proj_eda_title: "Exploración de Datos en R",
+        badge_cont: "Continuo",
+        proj_eda_desc: "Análisis exploratorio de series públicas, mercados financieros, derivados y cadenas agroindustriales.",
+        sec_writing: "Escritura e Investigaciones Corrientes",
+        wr_1_title: "Notas de Coyuntura y Mercados",
+        wr_1_desc: "Publicaciones técnicas breves sobre liquidez, curva de rendimientos, coberturas y dinámica de precios.",
+        wr_2_title: "Documentación Reproducible",
+        wr_2_desc: "Cuadernos y reportes con trazabilidad metodológica para investigaciones de la carrera y la maestría.",
+        sec_contact: "Contacto"
+      },
+      en: {
+        nav_about: "About",
+        nav_exp: "Experience",
+        nav_projects: "Projects",
+        nav_writing: "Writing",
+        nav_contact_link: "Contact",
+        btn_contact: "Contact",
+        hero_eyebrow: "ECONOMICS · MARKETS · DATA EXPLORATION",
+        hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as an equity/market trader at Creva and a focus on statistical exploration in R, capital markets, and reproducible research.",
+        hero_location: "Rosario, Santa Fe, Argentina · R · Markets · Data Mining",
+        btn_exp: "Experience",
+        sec_exp: "Experience & Education",
+        exp_role: "Market Trader — Creva",
+        exp_date: "Jan. 2026 – Present",
+        exp_desc: "Trade execution and operational monitoring in financial markets; quote analysis, liquidity tracking, and order management under risk controls.",
+        edu_master: "M.Sc. in Data Mining — UTN",
+        edu_master_date: "2026 – Present",
+        edu_master_desc: "Graduate training focused on data exploration, statistical modeling, and R programming.",
+        edu_degree: "B.Sc. in Economics — UNR",
+        edu_degree_desc: "National University of Rosario. Core training in macroeconomics, finance, econometrics, and statistics in R.",
+        edu_cap: "Training & Languages",
+        cap_1: "Bolsa de Comercio de Rosario (3 stages completed): derivatives, hedging, and quantitative finance.",
+        cap_2: "CONAE: Space Economy. Rosental Inversiones & BCR: Capital Markets.",
+        cap_3: "Languages: English B2 (ECCE, Cambridge) and German B2 (Goethe-Institut Rosario).",
+        sec_projects: "Projects & Theses",
+        proj_tronador: "Highly competitive local and international hackathon alongside engineers and graduates from multiple fields; interactive simulator built on open data.",
+        proj_thesis_title: "Undergraduate & Master's Theses",
+        badge_repo: "Repository",
+        proj_thesis_desc: "Dedicated space for executive summaries, econometric methodology, PDFs, and reproducible R scripts.",
+        proj_eda_title: "Data Exploration in R",
+        badge_cont: "Ongoing",
+        proj_eda_desc: "Exploratory analysis of public series, financial markets, derivatives, and agribusiness value chains.",
+        sec_writing: "Writing & Current Research",
+        wr_1_title: "Market & Policy Notes",
+        wr_1_desc: "Concise technical notes on liquidity, yield dynamics, hedging, and price behavior.",
+        wr_2_title: "Reproducible Documentation",
+        wr_2_desc: "Notebooks and reports with methodological traceability for degree and graduate research.",
+        sec_contact: "Contact"
+      }
+    };
+
+    const btnEs = document.getElementById("btn-es");
+    const btnEn = document.getElementById("btn-en");
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      btnEs.classList.toggle("active", lang === "es");
+      btnEn.classList.toggle("active", lang === "en");
+    }
+
+    btnEs.addEventListener("click", () => setLanguage("es"));
+    btnEn.addEventListener("click", () => setLanguage("en"));
+
+    // Spotlight reactivo al cursor
     const spotlight = document.getElementById("spotlight");
     window.addEventListener("pointermove", (e) => {
       spotlight.style.left = e.clientX + "px";
       spotlight.style.top = e.clientY + "px";
     });
 
-    // Aparición progresiva por scroll
+    // Aparición progresiva
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -664,11 +717,11 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     document.querySelectorAll(".section-panel").forEach((el) => observer.observe(el));
 
-    // Canvas de fondo: malla de nodos y líneas tipo serie cuantitativa
+    // Fondo de nodos cuantitativos
     const canvas = document.getElementById("dataGridCanvas");
     const ctx = canvas.getContext("2d");
     let width, height, nodes;
@@ -676,12 +729,12 @@
     function initCanvas() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      const count = Math.min(48, Math.floor((width * height) / 36000));
+      const count = Math.min(44, Math.floor((width * height) / 38000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32
       }));
     }
 
@@ -694,7 +747,7 @@
         if (a.x < 0 || a.x > width) a.vx *= -1;
         if (a.y < 0 || a.y > height) a.vy *= -1;
 
-        ctx.fillStyle = "rgba(15, 41, 82, 0.35)";
+        ctx.fillStyle = "rgba(15, 41, 82, 0.32)";
         ctx.beginPath();
         ctx.arc(a.x, a.y, 2, 0, Math.PI * 2);
         ctx.fill();
@@ -703,7 +756,7 @@
           const b = nodes[j];
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < 140) {
-            ctx.strokeStyle = `rgba(37, 99, 235, ${0.14 * (1 - dist / 140)})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${0.13 * (1 - dist / 140)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
