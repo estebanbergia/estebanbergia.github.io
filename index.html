@@ -206,7 +206,7 @@
     .hero-editorial {
       position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.72fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.72fr);
       gap: clamp(24px, 4vw, 56px);
       align-items: center;
       background: linear-gradient(125deg, var(--blanco) 0%, var(--crema) 100%);
@@ -244,11 +244,12 @@
     .hero-name {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.6rem, 5.2vw, 4.7rem);
-      line-height: 0.98;
+      font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+      line-height: 1.06;
       letter-spacing: -0.02em;
       color: var(--texto);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .hero-desc {
@@ -256,56 +257,14 @@
       font-size: clamp(1.02rem, 1.35vw, 1.2rem);
       line-height: 1.65;
       color: var(--texto-suave);
-      max-width: 62ch;
+      max-width: 64ch;
     }
 
     .hero-location {
-      margin: 0 0 24px;
+      margin: 0;
       font-size: 0.95rem;
       color: var(--azul-marino);
       font-weight: 600;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .btn-primary, .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.94rem;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--azul-marino);
-      color: var(--blanco);
-    }
-
-    .btn-primary:hover {
-      background: var(--azul-acento);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.24);
-    }
-
-    .btn-secondary {
-      background: var(--blanco);
-      color: var(--azul-marino);
-      border: 1px solid var(--borde);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--azul-acento);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(15, 41, 82, 0.12);
     }
 
     .hero-photo-card {
@@ -508,23 +467,6 @@
       text-decoration: underline;
     }
 
-    .copy-btn {
-      border: 1px solid var(--borde);
-      background: var(--crema);
-      color: var(--azul-marino);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .copy-btn:hover {
-      background: var(--azul-marino);
-      color: var(--blanco);
-    }
-
     @media (max-width: 1024px) {
       .hero-editorial { grid-template-columns: 1fr; }
       .hero-photo-card { max-width: 380px; margin: 0 auto; }
@@ -532,6 +474,7 @@
     }
 
     @media (max-width: 720px) {
+      .hero-name { white-space: normal; }
       .grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { gap: 12px; }
     }
@@ -569,28 +512,22 @@
     <section id="sobre-mi" class="hero-editorial">
       <div>
         <div class="eyebrow" data-i18n="hero_eyebrow">ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS</div>
-        <h1 class="hero-name">Esteban<br />Mario<br />Bergia</h1>
+        <h1 class="hero-name">Esteban Mario Bergia</h1>
         <p class="hero-desc" data-i18n="hero_desc">
           Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil
           en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.
         </p>
         <p class="hero-location" data-i18n="hero_location">Rosario, Santa Fe, Argentina · R · Mercados · Minería de Datos</p>
-        <div class="hero-cta-row">
-          <a href="#experiencia" class="btn-primary" data-i18n="btn_exp">Experiencia</a>
-          <a href="mailto:estebanbergia22@hotmail.com" class="btn-secondary">estebanbergia22@hotmail.com</a>
-          <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn</a>
-        </div>
       </div>
 
       <div class="hero-photo-card" id="tiltPhoto">
-        <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg" alt="Esteban Mario Bergia" />
+        <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg?v=20261230" alt="Esteban Mario Bergia" />
       </div>
     </section>
 
     <section id="experiencia" class="section-panel">
       <h2 class="section-title">
         <span data-i18n="sec_exp">Experiencia y Formación</span>
-        <span class="badge">UNR · UTN · Creva</span>
       </h2>
       <div class="grid-2">
         <article class="card">
@@ -641,7 +578,6 @@
     <section id="proyectos" class="section-panel">
       <h2 class="section-title">
         <span data-i18n="sec_projects">Proyectos y Tesis</span>
-        <span class="badge">GitHub Pages</span>
       </h2>
       <div class="grid-3">
         <article class="card">
@@ -684,7 +620,6 @@
     <section id="escritura" class="section-panel">
       <h2 class="section-title">
         <span data-i18n="sec_writing">Escritura e Investigaciones Corrientes</span>
-        <span class="badge">Working Notes</span>
       </h2>
       <div class="grid-2">
         <article class="card">
@@ -710,7 +645,6 @@
         <div class="contact-tile">
           <div class="contact-label">
             <span data-i18n="lbl_email">Email</span>
-            <button type="button" class="copy-btn" data-copy="estebanbergia22@hotmail.com" data-i18n="copy_btn">Copiar</button>
           </div>
           <div class="contact-value">
             <a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a>
@@ -754,7 +688,6 @@
         hero_eyebrow: "ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS",
         hero_desc: "Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.",
         hero_location: "Rosario, Santa Fe, Argentina · R · Mercados · Minería de Datos",
-        btn_exp: "Experiencia",
         sec_exp: "Experiencia y Formación",
         exp_role: "Operador Bursátil — Creva",
         exp_date: "Ene. 2026 – Actualidad",
@@ -785,8 +718,7 @@
         lbl_email: "Email",
         lbl_phone: "Teléfono",
         lbl_location: "Ubicación",
-        val_location: "Rosario, Santa Fe, Argentina",
-        copy_btn: "Copiar"
+        val_location: "Rosario, Santa Fe, Argentina"
       },
       en: {
         nav_about: "About",
@@ -797,7 +729,6 @@
         hero_eyebrow: "ECONOMICS · MARKETS · DATA EXPLORATION",
         hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as an equity/market trader at Creva and a focus on statistical exploration in R, capital markets, and reproducible research.",
         hero_location: "Rosario, Santa Fe, Argentina · R · Markets · Data Mining",
-        btn_exp: "Experience",
         sec_exp: "Experience & Education",
         exp_role: "Market Trader — Creva",
         exp_date: "Jan. 2026 – Present",
@@ -828,8 +759,7 @@
         lbl_email: "Email",
         lbl_phone: "Phone",
         lbl_location: "Location",
-        val_location: "Rosario, Santa Fe, Argentina",
-        copy_btn: "Copy"
+        val_location: "Rosario, Santa Fe, Argentina"
       }
     };
 
@@ -848,18 +778,6 @@
 
     btnEs.addEventListener("click", () => setLanguage("es"));
     btnEn.addEventListener("click", () => setLanguage("en"));
-
-    document.querySelectorAll(".copy-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const text = btn.getAttribute("data-copy");
-        try {
-          await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
-          btn.textContent = document.documentElement.lang === "en" ? "Copied" : "Copiado";
-          setTimeout(() => { btn.textContent = prev; }, 1600);
-        } catch (_) {}
-      });
-    });
 
     const scrollProgress = document.getElementById("scrollProgress");
     const spotlight = document.getElementById("spotlight");
