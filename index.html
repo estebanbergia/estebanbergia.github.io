@@ -20,7 +20,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -28,14 +27,27 @@
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--texto);
       background:
-        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.08), transparent 40%),
-        radial-gradient(circle at 90% 18%, rgba(234, 226, 208, 0.85), transparent 48%),
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.09), transparent 42%),
+        radial-gradient(circle at 90% 18%, rgba(234, 226, 208, 0.9), transparent 50%),
         linear-gradient(180deg, var(--crema) 0%, var(--blanco) 42%, var(--crema) 100%);
       min-height: 100vh;
       overflow-x: clip;
     }
 
-    /* Capa de efectos visuales */
+    /* Barra superior de progreso de lectura */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--azul-barra), var(--azul-acento), #60a5fa, var(--crema-oscuro));
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.55);
+      transition: width 0.08s linear;
+    }
+
+    /* Capas de efectos visuales */
     .fx-canvas {
       position: fixed;
       inset: 0;
@@ -43,21 +55,21 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.45;
+      opacity: 0.52;
     }
 
     .cursor-spotlight {
       position: fixed;
-      width: 520px;
-      height: 520px;
+      width: 560px;
+      height: 560px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.11) 0%, rgba(247, 243, 234, 0) 70%);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.13) 0%, rgba(247, 243, 234, 0) 70%);
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Franja superior azul + barra de navegación estilo referencia */
+    /* Franja superior azul + barra de navegación */
     .top-stripe {
       position: sticky;
       top: 0;
@@ -69,7 +81,7 @@
 
     .navbar {
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--borde);
       padding: 14px clamp(20px, 4vw, 56px);
       display: flex;
@@ -85,7 +97,21 @@
       text-decoration: none;
       letter-spacing: 0.02em;
       font-size: 1rem;
+      position: relative;
     }
+
+    .brand::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: var(--azul-acento);
+      transition: width 0.25s ease;
+    }
+
+    .brand:hover::after { width: 100%; }
 
     .nav-right {
       display: flex;
@@ -102,6 +128,7 @@
     }
 
     .nav-links a {
+      position: relative;
       text-decoration: none;
       color: var(--texto-suave);
       font-size: 0.96rem;
@@ -120,7 +147,6 @@
       gap: 12px;
     }
 
-    /* Selector doble EN / ES */
     .lang-toggle {
       display: inline-flex;
       border: 1px solid var(--borde);
@@ -176,8 +202,9 @@
       gap: 28px;
     }
 
-    /* Hero editorial de ancho completo (texto a la izquierda, foto a la derecha) */
+    /* Hero editorial con brillo animado */
     .hero-editorial {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.72fr);
       gap: clamp(24px, 4vw, 56px);
@@ -188,6 +215,21 @@
       padding: clamp(28px, 4vw, 52px);
       box-shadow: var(--sombra);
       overflow: hidden;
+    }
+
+    .hero-editorial::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.55) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: shimmerSweep 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 70% { transform: translateX(-120%); }
+      100% { transform: translateX(140%); }
     }
 
     .eyebrow {
@@ -231,43 +273,39 @@
       align-items: center;
     }
 
-    .btn-primary {
+    .btn-primary, .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 12px 22px;
       border-radius: 999px;
-      background: var(--azul-marino);
-      color: var(--blanco);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.94rem;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--azul-marino);
+      color: var(--blanco);
     }
 
     .btn-primary:hover {
       background: var(--azul-acento);
       transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.24);
     }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 999px;
       background: var(--blanco);
       color: var(--azul-marino);
       border: 1px solid var(--borde);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.94rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-secondary:hover {
       border-color: var(--azul-acento);
       transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 41, 82, 0.12);
     }
 
     .hero-photo-card {
@@ -280,6 +318,8 @@
       aspect-ratio: 4 / 5;
       max-height: 540px;
       width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .hero-photo-card img {
@@ -288,14 +328,14 @@
       object-fit: cover;
       object-position: center 16%;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.45s ease;
     }
 
-    .hero-photo-card:hover img {
-      transform: scale(1.03);
+    .hero-photo-card:hover {
+      box-shadow: 0 30px 60px -18px rgba(15, 41, 82, 0.44);
     }
 
-    /* Secciones de ancho completo */
+    /* Secciones */
     .section-panel {
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid var(--borde);
@@ -303,8 +343,8 @@
       padding: clamp(24px, 3vw, 36px);
       box-shadow: var(--sombra);
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .section-panel.visible {
@@ -334,6 +374,26 @@
       white-space: nowrap;
     }
 
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--azul-marino), var(--azul-acento));
+      color: var(--crema);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 10px 22px rgba(19, 41, 75, 0.24);
+      animation: pulseGlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 10px 22px rgba(19, 41, 75, 0.22); }
+      50% { box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38); }
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -347,18 +407,33 @@
     }
 
     .card {
+      position: relative;
       background: linear-gradient(180deg, var(--blanco) 0%, var(--crema) 100%);
       border: 1px solid var(--borde);
       border-radius: 16px;
       padding: 20px;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.12), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
       border-color: var(--azul-acento);
-      box-shadow: 0 16px 32px rgba(15, 41, 82, 0.14);
+      box-shadow: 0 18px 34px rgba(15, 41, 82, 0.15);
     }
+
+    .card:hover::after { opacity: 1; }
 
     .card-top {
       display: flex;
@@ -399,13 +474,22 @@
       font-size: 0.95rem;
     }
 
-    footer {
-      text-align: center;
+    .copy-btn {
+      margin-left: 8px;
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      color: var(--azul-marino);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-btn:hover {
       background: var(--azul-marino);
-      color: var(--crema);
-      border-radius: 18px;
-      padding: 18px 24px;
-      font-size: 0.9rem;
+      color: var(--blanco);
     }
 
     @media (max-width: 1024px) {
@@ -421,6 +505,7 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <canvas class="fx-canvas" id="dataGridCanvas" aria-hidden="true"></canvas>
   <div class="cursor-spotlight" id="spotlight" aria-hidden="true"></div>
 
@@ -434,7 +519,6 @@
           <a href="#experiencia" data-i18n="nav_exp">Experiencia</a>
           <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
           <a href="#escritura" data-i18n="nav_writing">Escritura</a>
-          <a href="#contacto" data-i18n="nav_contact_link">Contacto</a>
         </div>
 
         <div class="nav-actions">
@@ -465,7 +549,7 @@
         </div>
       </div>
 
-      <div class="hero-photo-card">
+      <div class="hero-photo-card" id="tiltPhoto">
         <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg" alt="Esteban Mario Bergia" />
       </div>
     </section>
@@ -588,20 +672,17 @@
     <section id="contacto" class="section-panel">
       <h2 class="section-title">
         <span data-i18n="sec_contact">Contacto</span>
-        <span class="badge">Rosario · Argentina</span>
+        <span class="contact-pill" data-i18n="contact_city">Rosario, Argentina</span>
       </h2>
       <div class="card">
         <p>
-          <strong>Email:</strong> <a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a> ·
+          <strong>Email:</strong> <a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a>
+          <button type="button" class="copy-btn" data-copy="estebanbergia22@hotmail.com" data-i18n="copy_btn">Copiar</button> ·
           <strong>Tel.:</strong> 3413100601 ·
           <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">linkedin.com/in/esteban-bergia/</a>
         </p>
       </div>
     </section>
-
-    <footer>
-      Esteban Mario Bergia · Portafolio técnico en GitHub Pages · Paleta Blanco, Azul y Crema.
-    </footer>
   </div>
 
   <script>
@@ -611,7 +692,6 @@
         nav_exp: "Experiencia",
         nav_projects: "Proyectos",
         nav_writing: "Escritura",
-        nav_contact_link: "Contacto",
         btn_contact: "Contactar",
         hero_eyebrow: "ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS",
         hero_desc: "Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.",
@@ -643,14 +723,15 @@
         wr_1_desc: "Publicaciones técnicas breves sobre liquidez, curva de rendimientos, coberturas y dinámica de precios.",
         wr_2_title: "Documentación Reproducible",
         wr_2_desc: "Cuadernos y reportes con trazabilidad metodológica para investigaciones de la carrera y la maestría.",
-        sec_contact: "Contacto"
+        sec_contact: "Contacto",
+        contact_city: "Rosario, Argentina",
+        copy_btn: "Copiar"
       },
       en: {
         nav_about: "About",
         nav_exp: "Experience",
         nav_projects: "Projects",
         nav_writing: "Writing",
-        nav_contact_link: "Contact",
         btn_contact: "Contact",
         hero_eyebrow: "ECONOMICS · MARKETS · DATA EXPLORATION",
         hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as an equity/market trader at Creva and a focus on statistical exploration in R, capital markets, and reproducible research.",
@@ -682,7 +763,9 @@
         wr_1_desc: "Concise technical notes on liquidity, yield dynamics, hedging, and price behavior.",
         wr_2_title: "Reproducible Documentation",
         wr_2_desc: "Notebooks and reports with methodological traceability for degree and graduate research.",
-        sec_contact: "Contact"
+        sec_contact: "Contact",
+        contact_city: "Rosario, Argentina",
+        copy_btn: "Copy"
       }
     };
 
@@ -702,11 +785,58 @@
     btnEs.addEventListener("click", () => setLanguage("es"));
     btnEn.addEventListener("click", () => setLanguage("en"));
 
-    // Spotlight reactivo al cursor
+    // Copiar correo con retroalimentación
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy");
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = document.documentElement.lang === "en" ? "Copied" : "Copiado";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch (_) {}
+      });
+    });
+
+    // Barra de progreso de scroll + spotlight
+    const scrollProgress = document.getElementById("scrollProgress");
     const spotlight = document.getElementById("spotlight");
+    let pointer = { x: -9999, y: -9999 };
+
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      scrollProgress.style.width = pct + "%";
+    }, { passive: true });
+
     window.addEventListener("pointermove", (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
       spotlight.style.left = e.clientX + "px";
       spotlight.style.top = e.clientY + "px";
+    });
+
+    // Efecto 3D en fotografía
+    const tiltPhoto = document.getElementById("tiltPhoto");
+    if (tiltPhoto) {
+      tiltPhoto.addEventListener("pointermove", (e) => {
+        const r = tiltPhoto.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        tiltPhoto.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      tiltPhoto.addEventListener("pointerleave", () => {
+        tiltPhoto.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      });
+    }
+
+    // Resplandor radial en tarjetas
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
     });
 
     // Aparición progresiva
@@ -721,7 +851,7 @@
 
     document.querySelectorAll(".section-panel").forEach((el) => observer.observe(el));
 
-    // Fondo de nodos cuantitativos
+    // Fondo de nodos cuantitativos con interacción del cursor
     const canvas = document.getElementById("dataGridCanvas");
     const ctx = canvas.getContext("2d");
     let width, height, nodes;
@@ -729,12 +859,12 @@
     function initCanvas() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      const count = Math.min(44, Math.floor((width * height) / 38000));
+      const count = Math.min(54, Math.floor((width * height) / 34000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35
       }));
     }
 
@@ -747,16 +877,22 @@
         if (a.x < 0 || a.x > width) a.vx *= -1;
         if (a.y < 0 || a.y > height) a.vy *= -1;
 
-        ctx.fillStyle = "rgba(15, 41, 82, 0.32)";
+        const md = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+        if (md < 130 && md > 0) {
+          a.x += ((a.x - pointer.x) / md) * 0.6;
+          a.y += ((a.y - pointer.y) / md) * 0.6;
+        }
+
+        ctx.fillStyle = "rgba(15, 41, 82, 0.36)";
         ctx.beginPath();
-        ctx.arc(a.x, a.y, 2, 0, Math.PI * 2);
+        ctx.arc(a.x, a.y, 2.2, 0, Math.PI * 2);
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 140) {
-            ctx.strokeStyle = `rgba(37, 99, 235, ${0.13 * (1 - dist / 140)})`;
+          if (dist < 145) {
+            ctx.strokeStyle = `rgba(37, 99, 235, ${0.15 * (1 - dist / 145)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
