@@ -374,26 +374,6 @@
       white-space: nowrap;
     }
 
-    .contact-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--azul-marino), var(--azul-acento));
-      color: var(--crema);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 8px 18px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 10px 22px rgba(19, 41, 75, 0.24);
-      animation: pulseGlow 3.6s ease-in-out infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 10px 22px rgba(19, 41, 75, 0.22); }
-      50% { box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38); }
-    }
-
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -474,13 +454,66 @@
       font-size: 0.95rem;
     }
 
-    .copy-btn {
-      margin-left: 8px;
-      border: 1px solid var(--borde);
+    /* Grilla de contacto tipo imagen_4 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-tile {
       background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 22px 26px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px -18px rgba(15, 41, 82, 0.25);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .contact-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--azul-acento);
+      box-shadow: 0 16px 32px -16px rgba(15, 41, 82, 0.28);
+    }
+
+    .contact-label {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contact-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+      word-break: break-word;
+    }
+
+    .contact-value a {
+      color: var(--azul-marino);
+      text-decoration: none;
+    }
+
+    .contact-value a:hover {
+      color: var(--azul-acento);
+      text-decoration: underline;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--borde);
+      background: var(--crema);
       color: var(--azul-marino);
       border-radius: 999px;
-      padding: 3px 10px;
+      padding: 4px 12px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -499,7 +532,7 @@
     }
 
     @media (max-width: 720px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { gap: 12px; }
     }
   </style>
@@ -672,15 +705,40 @@
     <section id="contacto" class="section-panel">
       <h2 class="section-title">
         <span data-i18n="sec_contact">Contacto</span>
-        <span class="contact-pill" data-i18n="contact_city">Rosario, Argentina</span>
       </h2>
-      <div class="card">
-        <p>
-          <strong>Email:</strong> <a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a>
-          <button type="button" class="copy-btn" data-copy="estebanbergia22@hotmail.com" data-i18n="copy_btn">Copiar</button> ·
-          <strong>Tel.:</strong> 3413100601 ·
-          <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">linkedin.com/in/esteban-bergia/</a>
-        </p>
+      <div class="contact-grid">
+        <div class="contact-tile">
+          <div class="contact-label">
+            <span data-i18n="lbl_email">Email</span>
+            <button type="button" class="copy-btn" data-copy="estebanbergia22@hotmail.com" data-i18n="copy_btn">Copiar</button>
+          </div>
+          <div class="contact-value">
+            <a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-tile">
+          <div class="contact-label">
+            <span data-i18n="lbl_phone">Teléfono</span>
+          </div>
+          <div class="contact-value">3413100601</div>
+        </div>
+
+        <div class="contact-tile">
+          <div class="contact-label">
+            <span>LinkedIn</span>
+          </div>
+          <div class="contact-value">
+            <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">linkedin.com/in/esteban-bergia</a>
+          </div>
+        </div>
+
+        <div class="contact-tile">
+          <div class="contact-label">
+            <span data-i18n="lbl_location">Ubicación</span>
+          </div>
+          <div class="contact-value" data-i18n="val_location">Rosario, Santa Fe, Argentina</div>
+        </div>
       </div>
     </section>
   </div>
@@ -724,7 +782,10 @@
         wr_2_title: "Documentación Reproducible",
         wr_2_desc: "Cuadernos y reportes con trazabilidad metodológica para investigaciones de la carrera y la maestría.",
         sec_contact: "Contacto",
-        contact_city: "Rosario, Argentina",
+        lbl_email: "Email",
+        lbl_phone: "Teléfono",
+        lbl_location: "Ubicación",
+        val_location: "Rosario, Santa Fe, Argentina",
         copy_btn: "Copiar"
       },
       en: {
@@ -764,7 +825,10 @@
         wr_2_title: "Reproducible Documentation",
         wr_2_desc: "Notebooks and reports with methodological traceability for degree and graduate research.",
         sec_contact: "Contact",
-        contact_city: "Rosario, Argentina",
+        lbl_email: "Email",
+        lbl_phone: "Phone",
+        lbl_location: "Location",
+        val_location: "Rosario, Santa Fe, Argentina",
         copy_btn: "Copy"
       }
     };
@@ -785,7 +849,6 @@
     btnEs.addEventListener("click", () => setLanguage("es"));
     btnEn.addEventListener("click", () => setLanguage("en"));
 
-    // Copiar correo con retroalimentación
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const text = btn.getAttribute("data-copy");
@@ -798,7 +861,6 @@
       });
     });
 
-    // Barra de progreso de scroll + spotlight
     const scrollProgress = document.getElementById("scrollProgress");
     const spotlight = document.getElementById("spotlight");
     let pointer = { x: -9999, y: -9999 };
@@ -816,7 +878,6 @@
       spotlight.style.top = e.clientY + "px";
     });
 
-    // Efecto 3D en fotografía
     const tiltPhoto = document.getElementById("tiltPhoto");
     if (tiltPhoto) {
       tiltPhoto.addEventListener("pointermove", (e) => {
@@ -830,7 +891,6 @@
       });
     }
 
-    // Resplandor radial en tarjetas
     document.querySelectorAll(".card").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();
@@ -839,7 +899,6 @@
       });
     });
 
-    // Aparición progresiva
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -851,7 +910,6 @@
 
     document.querySelectorAll(".section-panel").forEach((el) => observer.observe(el));
 
-    // Fondo de nodos cuantitativos con interacción del cursor
     const canvas = document.getElementById("dataGridCanvas");
     const ctx = canvas.getContext("2d");
     let width, height, nodes;
