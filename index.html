@@ -339,8 +339,8 @@
     }
 
     .org-logo {
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 52px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
@@ -349,11 +349,25 @@
       border: 1px solid var(--borde);
       box-shadow: 0 6px 16px -10px rgba(15, 41, 82, 0.35);
       flex-shrink: 0;
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .org-logo--dark {
+      background: #0f2952;
+    }
+
+    .org-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
     }
 
     .org-logo svg {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
     }
 
     .ledger-title {
@@ -371,7 +385,7 @@
     }
 
     .ledger-desc {
-      margin: 12px 0 0 58px;
+      margin: 12px 0 0 66px;
       font-size: 1rem;
       line-height: 1.72;
       color: var(--texto-suave);
@@ -578,12 +592,8 @@
         <article class="ledger-row">
           <div class="ledger-header">
             <div class="ledger-identity">
-              <span class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f2952"/>
-                  <path d="M6.5 15.5L10.5 11.5L13.5 14L18 8.5" stroke="#f7f3ea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="18" cy="8.5" r="2" fill="#60a5fa"/>
-                </svg>
+              <span class="org-logo org-logo--dark">
+                <img src="Creva.png?v=20270101" alt="Logo Creva" />
               </span>
               <span class="ledger-title" data-i18n="exp_role">Operador Bursátil — Creva</span>
             </div>
@@ -606,11 +616,8 @@
         <article class="ledger-row">
           <div class="ledger-header">
             <div class="ledger-identity">
-              <span class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#1a3f7a"/>
-                  <path d="M6 16V11M12 16V7M18 16V10" stroke="#f7f3ea" stroke-width="2.4" stroke-linecap="round"/>
-                </svg>
+              <span class="org-logo">
+                <img src="UTN_logo.jpg?v=20270101" alt="Logo UTN" />
               </span>
               <span class="ledger-title" data-i18n="edu_master">Maestría en Minería de Datos — UTN</span>
             </div>
@@ -626,12 +633,8 @@
         <article class="ledger-row">
           <div class="ledger-header">
             <div class="ledger-identity">
-              <span class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f2952"/>
-                  <path d="M12 5.5L20 9.5L12 13.5L4 9.5L12 5.5Z" fill="#dbeafe"/>
-                  <path d="M7.5 12V16.5C7.5 17.8 9.5 18.8 12 18.8C14.5 18.8 16.5 17.8 16.5 16.5V12" stroke="#f7f3ea" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
+              <span class="org-logo">
+                <img src="UNR.jpg?v=20270101" alt="Logo UNR" />
               </span>
               <span class="ledger-title" data-i18n="edu_degree">Licenciatura en Economía — UNR</span>
             </div>
@@ -647,11 +650,8 @@
         <article class="ledger-row">
           <div class="ledger-header">
             <div class="ledger-identity">
-              <span class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#eae2d0"/>
-                  <path d="M6.5 17.5V7.5L12 11L17.5 7.5V17.5" stroke="#0f2952" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+              <span class="org-logo org-logo--dark">
+                <img src="CSR.png?v=20270101" alt="Logo Colegio San Ramón Nonato" />
               </span>
               <span class="ledger-title" data-i18n="edu_school">Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato</span>
             </div>
