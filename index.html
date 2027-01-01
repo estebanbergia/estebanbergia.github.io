@@ -274,13 +274,11 @@
       box-shadow: 0 30px 60px -18px rgba(15, 41, 82, 0.44);
     }
 
-    /* Secciones sin recuadro contenedor exterior */
+    /* Secciones abiertas */
     .section-panel {
       background: transparent;
       border: 0;
-      border-radius: 0;
       padding: 0;
-      box-shadow: none;
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 0.6s ease, transform 0.6s ease;
@@ -300,19 +298,87 @@
       padding-bottom: 12px;
       border-bottom: 2px solid var(--crema-oscuro);
       color: var(--azul-marino);
-      font-size: 1.38rem;
+      font-size: 1.42rem;
     }
 
-    .badge {
-      background: var(--azul-claro);
-      color: var(--azul-marino);
-      font-size: 0.78rem;
+    /* Filas editoriales alargadas (Experiencia, Formación y Capacitación) */
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ledger-row {
+      padding: 24px 8px;
+      border-bottom: 1px solid rgba(15, 41, 82, 0.14);
+      transition: background 0.22s ease, padding-left 0.22s ease;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: 0;
+    }
+
+    .ledger-row:hover {
+      background: rgba(255, 255, 255, 0.68);
+      padding-left: 16px;
+    }
+
+    .ledger-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .org-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      box-shadow: 0 6px 16px -10px rgba(15, 41, 82, 0.35);
+      flex-shrink: 0;
+    }
+
+    .org-logo svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .ledger-title {
+      font-size: 1.14rem;
       font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
+      color: var(--azul-marino);
+      line-height: 1.3;
+    }
+
+    .ledger-period {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--texto-suave);
       white-space: nowrap;
     }
 
+    .ledger-desc {
+      margin: 12px 0 0 58px;
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--texto-suave);
+      max-width: 112ch;
+    }
+
+    /* Grillas de tarjetas solo para ítems de Proyectos y Escritura */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -325,7 +391,6 @@
       gap: 18px;
     }
 
-    /* Ítems individuales con tarjeta */
     .card {
       position: relative;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 243, 234, 0.96) 100%);
@@ -371,6 +436,16 @@
       font-size: 1.05rem;
     }
 
+    .badge {
+      background: var(--azul-claro);
+      color: var(--azul-marino);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .card p {
       margin: 6px 0 0;
       color: var(--texto-suave);
@@ -385,15 +460,6 @@
     }
 
     .card a:hover { text-decoration: underline; }
-
-    ul.clean-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 10px;
-      color: var(--texto-suave);
-      font-size: 0.95rem;
-    }
 
     /* Grilla de contacto */
     .contact-grid {
@@ -426,10 +492,6 @@
       font-size: 0.95rem;
       color: var(--texto-suave);
       font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
     .contact-value {
@@ -457,6 +519,7 @@
 
     @media (max-width: 720px) {
       .hero-name { white-space: normal; }
+      .ledger-desc { margin-left: 0; }
       .grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { gap: 12px; }
     }
@@ -503,56 +566,189 @@
       </div>
 
       <div class="hero-photo-card" id="tiltPhoto">
-        <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg?v=20261230" alt="Esteban Mario Bergia" />
+        <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg?v=20270101" alt="Esteban Mario Bergia" />
       </div>
     </section>
 
     <section id="experiencia" class="section-panel">
       <h2 class="section-title">
-        <span data-i18n="sec_exp">Experiencia y Formación</span>
+        <span data-i18n="sec_exp">Experiencia</span>
       </h2>
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-top">
-            <span class="card-title" data-i18n="exp_role">Operador Bursátil — Creva</span>
-            <span class="badge" data-i18n="exp_date">Ene. 2026 – Actualidad</span>
+      <div class="ledger-list">
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f2952"/>
+                  <path d="M6.5 15.5L10.5 11.5L13.5 14L18 8.5" stroke="#f7f3ea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="18" cy="8.5" r="2" fill="#60a5fa"/>
+                </svg>
+              </span>
+              <span class="ledger-title" data-i18n="exp_role">Operador Bursátil — Creva</span>
+            </div>
+            <span class="ledger-period" data-i18n="exp_date">Ene. 2026 – Actualidad</span>
           </div>
-          <p data-i18n="exp_desc">
-            Ejecución y seguimiento operativo en mercados financieros; análisis de cotizaciones, liquidez y gestión de
-            órdenes bajo criterios de control de riesgo.
+          <p class="ledger-desc" data-i18n="exp_desc">
+            Ejecución, seguimiento y control operativo en mercados financieros; análisis continuo de cotizaciones,
+            profundidad de mercado, liquidez intradiaria y gestión disciplinada de órdenes bajo criterios estrictos
+            de administración del riesgo, trazabilidad de operaciones y coordinación con mesas y áreas de soporte.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="formacion" class="section-panel">
+      <h2 class="section-title">
+        <span data-i18n="sec_edu">Formación Académica</span>
+      </h2>
+      <div class="ledger-list">
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#1a3f7a"/>
+                  <path d="M6 16V11M12 16V7M18 16V10" stroke="#f7f3ea" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="ledger-title" data-i18n="edu_master">Maestría en Minería de Datos — UTN</span>
+            </div>
+            <span class="ledger-period" data-i18n="edu_master_date">2026 – Actualidad</span>
+          </div>
+          <p class="ledger-desc" data-i18n="edu_master_desc">
+            Formación de posgrado en la Universidad Tecnológica Nacional orientada a la exploración avanzada de datos,
+            preprocesamiento de grandes volúmenes de información, aprendizaje estadístico, validación de modelos y
+            programación analítica en R, con aplicación a series económicas y financieras.
           </p>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="card-title" data-i18n="edu_master">Maestría en Minería de Datos — UTN</span>
-            <span class="badge" data-i18n="edu_master_date">2026 – Actualidad</span>
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f2952"/>
+                  <path d="M12 5.5L20 9.5L12 13.5L4 9.5L12 5.5Z" fill="#dbeafe"/>
+                  <path d="M7.5 12V16.5C7.5 17.8 9.5 18.8 12 18.8C14.5 18.8 16.5 17.8 16.5 16.5V12" stroke="#f7f3ea" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="ledger-title" data-i18n="edu_degree">Licenciatura en Economía — UNR</span>
+            </div>
+            <span class="ledger-period">2020 – 2025</span>
           </div>
-          <p data-i18n="edu_master_desc">
-            Formación de posgrado enfocada en exploración de datos, modelado estadístico y programación en R.
+          <p class="ledger-desc" data-i18n="edu_degree_desc">
+            Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica,
+            microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis estadístico en R,
+            orientada a la evaluación empírica de agregados y mercados.
           </p>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="card-title" data-i18n="edu_degree">Licenciatura en Economía — UNR</span>
-            <span class="badge">2020 – 2025</span>
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#eae2d0"/>
+                  <path d="M6.5 17.5V7.5L12 11L17.5 7.5V17.5" stroke="#0f2952" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="ledger-title" data-i18n="edu_school">Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato</span>
+            </div>
+            <span class="ledger-period">2014 – 2018</span>
           </div>
-          <p data-i18n="edu_degree_desc">
-            Universidad Nacional de Rosario. Formación en análisis macroeconómico, finanzas, econometría y estadística en R.
+          <p class="ledger-desc" data-i18n="edu_school_desc">
+            Educación secundaria con orientación económica y contable, consolidando desde etapas tempranas el orden
+            documental, la lectura de estados contables básicos y el razonamiento cuantitativo aplicado a organizaciones.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="capacitacion" class="section-panel">
+      <h2 class="section-title">
+        <span data-i18n="sec_cap">Capacitación Especializada e Idiomas</span>
+      </h2>
+      <div class="ledger-list">
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#13294b"/>
+                  <circle cx="12" cy="12" r="5.5" stroke="#f7f3ea" stroke-width="2"/>
+                  <path d="M9.5 12H14.5M12 9.5V14.5" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="ledger-title" data-i18n="cap_bcr">Programa de Formación — Bolsa de Comercio de Rosario (BCR)</span>
+            </div>
+            <span class="ledger-period">May. – Nov. 2025</span>
+          </div>
+          <p class="ledger-desc" data-i18n="cap_bcr_desc">
+            Cursado y aprobación de las tres etapas del programa con foco en mercados de capitales, instrumentos
+            derivados, estrategias de cobertura, dinámica de comercialización de granos y ganadería, finanzas
+            cuantitativas y esquemas de finanzas estructuradas y securitización.
           </p>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="card-title" data-i18n="edu_cap">Capacitación e Idiomas</span>
-            <span class="badge">BCR · CONAE · B2</span>
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#2563eb"/>
+                  <path d="M12 5.5L17.5 17L12 14L6.5 17L12 5.5Z" fill="#ffffff"/>
+                </svg>
+              </span>
+              <span class="ledger-title" data-i18n="cap_conae">Economía Espacial — CONAE</span>
+            </div>
+            <span class="ledger-period">Ago. – Nov. 2025</span>
           </div>
-          <ul class="clean-list">
-            <li data-i18n="cap_1">Bolsa de Comercio de Rosario (3 etapas aprobadas): derivados, coberturas y finanzas cuantitativas.</li>
-            <li data-i18n="cap_2">CONAE: Economía Espacial. Rosental Inversiones &amp; BCR: Mercados de Capitales.</li>
-            <li data-i18n="cap_3">Idiomas: Inglés B2 (ECCE, Cambridge) y Alemán B2 (Goethe-Institut Rosario).</li>
-          </ul>
+          <p class="ledger-desc" data-i18n="cap_conae_desc">
+            Taller con enfoque analítico y aplicado sobre diseño, validación de viabilidad y estructuración de modelos
+            de negocios vinculados a información geoespacial y ecosistemas de la Economía del Espacio.
+          </p>
+        </article>
+
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f2952"/>
+                  <path d="M6.5 16V9.5L12 6.5L17.5 9.5V16" stroke="#dbeafe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="ledger-title" data-i18n="cap_rosental">Programa de Formación en Mercados de Capitales — Rosental Inversiones &amp; BCR</span>
+            </div>
+            <span class="ledger-period">Abr. – May. 2025</span>
+          </div>
+          <p class="ledger-desc" data-i18n="cap_rosental_desc">
+            Capacitación integral sobre mercados primarios y secundarios, operatoria de derivados, financiamiento PyME,
+            valuación y análisis de renta fija y renta variable, fondos comunes de inversión, fideicomisos y procesos de
+            <em>backoffice</em> bursátil.
+          </p>
+        </article>
+
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#1a3f7a"/>
+                  <circle cx="12" cy="12" r="6" stroke="#f7f3ea" stroke-width="1.8"/>
+                  <path d="M6 12H18M12 6C13.8 8.2 13.8 15.8 12 18M12 6C10.2 8.2 10.2 15.8 12 18" stroke="#dbeafe" stroke-width="1.5"/>
+                </svg>
+              </span>
+              <span class="ledger-title" data-i18n="cap_lang">Idiomas — Cambridge Assessment English &amp; Goethe-Institut Rosario</span>
+            </div>
+            <span class="ledger-period">2018 – 2021</span>
+          </div>
+          <p class="ledger-desc" data-i18n="cap_lang_desc">
+            Inglés nivel B2 certificado mediante Examination for the Certificate of Competency in English (ECCE,
+            Cambridge University Press &amp; Assessment, 2019) y alemán nivel B2 cursado en Goethe-Institut Rosario
+            (2018–2021), con capacidad de lectura técnica y documentación internacional.
+          </p>
         </article>
       </div>
     </section>
@@ -670,19 +866,27 @@
         hero_eyebrow: "ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS",
         hero_desc: "Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.",
         hero_location: "Rosario, Santa Fe, Argentina · R · Mercados · Minería de Datos",
-        sec_exp: "Experiencia y Formación",
+        sec_exp: "Experiencia",
         exp_role: "Operador Bursátil — Creva",
         exp_date: "Ene. 2026 – Actualidad",
-        exp_desc: "Ejecución y seguimiento operativo en mercados financieros; análisis de cotizaciones, liquidez y gestión de órdenes bajo criterios de control de riesgo.",
+        exp_desc: "Ejecución, seguimiento y control operativo en mercados financieros; análisis continuo de cotizaciones, profundidad de mercado, liquidez intradiaria y gestión disciplinada de órdenes bajo criterios estrictos de administración del riesgo, trazabilidad de operaciones y coordinación con mesas y áreas de soporte.",
+        sec_edu: "Formación Académica",
         edu_master: "Maestría en Minería de Datos — UTN",
         edu_master_date: "2026 – Actualidad",
-        edu_master_desc: "Formación de posgrado enfocada en exploración de datos, modelado estadístico y programación en R.",
+        edu_master_desc: "Formación de posgrado en la Universidad Tecnológica Nacional orientada a la exploración avanzada de datos, preprocesamiento de grandes volúmenes de información, aprendizaje estadístico, validación de modelos y programación analítica en R, con aplicación a series económicas y financieras.",
         edu_degree: "Licenciatura en Economía — UNR",
-        edu_degree_desc: "Universidad Nacional de Rosario. Formación en análisis macroeconómico, finanzas, econometría y estadística en R.",
-        edu_cap: "Capacitación e Idiomas",
-        cap_1: "Bolsa de Comercio de Rosario (3 etapas aprobadas): derivados, coberturas y finanzas cuantitativas.",
-        cap_2: "CONAE: Economía Espacial. Rosental Inversiones & BCR: Mercados de Capitales.",
-        cap_3: "Idiomas: Inglés B2 (ECCE, Cambridge) y Alemán B2 (Goethe-Institut Rosario).",
+        edu_degree_desc: "Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica, microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis estadístico en R, orientada a la evaluación empírica de agregados y mercados.",
+        edu_school: "Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato",
+        edu_school_desc: "Educación secundaria con orientación económica y contable, consolidando desde etapas tempranas el orden documental, la lectura de estados contables básicos y el razonamiento cuantitativo aplicado a organizaciones.",
+        sec_cap: "Capacitación Especializada e Idiomas",
+        cap_bcr: "Programa de Formación — Bolsa de Comercio de Rosario (BCR)",
+        cap_bcr_desc: "Cursado y aprobación de las tres etapas del programa con foco en mercados de capitales, instrumentos derivados, estrategias de cobertura, dinámica de comercialización de granos y ganadería, finanzas cuantitativas y esquemas de finanzas estructuradas y securitización.",
+        cap_conae: "Economía Espacial — CONAE",
+        cap_conae_desc: "Taller con enfoque analítico y aplicado sobre diseño, validación de viabilidad y estructuración de modelos de negocios vinculados a información geoespacial y ecosistemas de la Economía del Espacio.",
+        cap_rosental: "Programa de Formación en Mercados de Capitales — Rosental Inversiones & BCR",
+        cap_rosental_desc: "Capacitación integral sobre mercados primarios y secundarios, operatoria de derivados, financiamiento PyME, valuación y análisis de renta fija y renta variable, fondos comunes de inversión, fideicomisos y procesos de backoffice bursátil.",
+        cap_lang: "Idiomas — Cambridge Assessment English & Goethe-Institut Rosario",
+        cap_lang_desc: "Inglés nivel B2 certificado mediante Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment, 2019) y alemán nivel B2 cursado en Goethe-Institut Rosario (2018–2021), con capacidad de lectura técnica y documentación internacional.",
         sec_projects: "Proyectos y Tesis",
         proj_tronador: "Hackatón de alta competitividad local e internacional junto a ingenieros y licenciados de múltiples ramas; simulador interactivo basado en datos abiertos.",
         proj_thesis_title: "Tesis de Grado y Maestría",
@@ -709,21 +913,29 @@
         nav_writing: "Writing",
         btn_contact: "Contact",
         hero_eyebrow: "ECONOMICS · MARKETS · DATA EXPLORATION",
-        hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as an equity/market trader at Creva and a focus on statistical exploration in R, capital markets, and reproducible research.",
+        hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as a market trader at Creva and a focus on statistical exploration in R, capital markets, and reproducible research.",
         hero_location: "Rosario, Santa Fe, Argentina · R · Markets · Data Mining",
-        sec_exp: "Experience & Education",
+        sec_exp: "Experience",
         exp_role: "Market Trader — Creva",
         exp_date: "Jan. 2026 – Present",
-        exp_desc: "Trade execution and operational monitoring in financial markets; quote analysis, liquidity tracking, and order management under risk controls.",
+        exp_desc: "Trade execution, monitoring, and operational control in financial markets; continuous quote review, order-book depth, intraday liquidity tracking, and disciplined order management under strict risk governance, auditability, and desk coordination.",
+        sec_edu: "Education",
         edu_master: "M.Sc. in Data Mining — UTN",
         edu_master_date: "2026 – Present",
-        edu_master_desc: "Graduate training focused on data exploration, statistical modeling, and R programming.",
+        edu_master_desc: "Graduate program at Universidad Tecnológica Nacional focused on advanced data exploration, large-scale preprocessing, statistical learning, model validation, and analytical programming in R applied to economic and financial series.",
         edu_degree: "B.Sc. in Economics — UNR",
-        edu_degree_desc: "National University of Rosario. Core training in macroeconomics, finance, econometrics, and statistics in R.",
-        edu_cap: "Training & Languages",
-        cap_1: "Bolsa de Comercio de Rosario (3 stages completed): derivatives, hedging, and quantitative finance.",
-        cap_2: "CONAE: Space Economy. Rosental Inversiones & BCR: Capital Markets.",
-        cap_3: "Languages: English B2 (ECCE, Cambridge) and German B2 (Goethe-Institut Rosario).",
+        edu_degree_desc: "Undergraduate degree at Universidad Nacional de Rosario with strong foundations in macroeconomic theory, microeconomics, corporate finance, monetary policy, applied econometrics, and statistical analysis in R.",
+        edu_school: "High School Diploma in Economics & Administration — EESOPI No. 3086 Colegio San Ramón Nonato",
+        edu_school_desc: "Secondary education with an economics and accounting track, building early rigor in documentation, basic financial statements, and quantitative reasoning for organizations.",
+        sec_cap: "Specialized Training & Languages",
+        cap_bcr: "Training Program — Bolsa de Comercio de Rosario (BCR)",
+        cap_bcr_desc: "Completion of all three program stages covering capital markets, derivatives, hedging strategies, grain and livestock commercialization dynamics, quantitative finance, and structured finance / securitization.",
+        cap_conae: "Space Economy — CONAE",
+        cap_conae_desc: "Analytical workshop on designing, validating feasibility, and structuring business models connected to geospatial intelligence and Space Economy ecosystems.",
+        cap_rosental: "Capital Markets Training Program — Rosental Inversiones & BCR",
+        cap_rosental_desc: "Comprehensive training across primary and secondary markets, derivatives trading, SME financing, fixed-income and equity analysis, mutual funds, trusts, and exchange back-office workflows.",
+        cap_lang: "Languages — Cambridge Assessment English & Goethe-Institut Rosario",
+        cap_lang_desc: "English B2 certified via Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment, 2019) and German B2 completed at Goethe-Institut Rosario (2018–2021), supporting technical reading and international documentation.",
         sec_projects: "Projects & Theses",
         proj_tronador: "Highly competitive local and international hackathon alongside engineers and graduates from multiple fields; interactive simulator built on open data.",
         proj_thesis_title: "Undergraduate & Master's Theses",
