@@ -301,7 +301,7 @@
       font-size: 1.42rem;
     }
 
-    /* Filas editoriales alargadas (Experiencia, Formación y Capacitación) */
+    /* Filas editoriales alargadas */
     .ledger-list {
       display: flex;
       flex-direction: column;
@@ -365,11 +365,6 @@
       display: block;
     }
 
-    .org-logo svg {
-      width: 28px;
-      height: 28px;
-    }
-
     .ledger-title {
       font-size: 1.14rem;
       font-weight: 700;
@@ -392,13 +387,7 @@
       max-width: 112ch;
     }
 
-    /* Grillas de tarjetas solo para ítems de Proyectos y Escritura */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
+    /* Grilla de tarjetas solo para ítems de Proyectos */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -534,7 +523,7 @@
     @media (max-width: 720px) {
       .hero-name { white-space: normal; }
       .ledger-desc { margin-left: 0; }
-      .grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { gap: 12px; }
     }
   </style>
@@ -552,8 +541,8 @@
         <div class="nav-links">
           <a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a>
           <a href="#experiencia" data-i18n="nav_exp">Experiencia</a>
+          <a href="#formacion" data-i18n="nav_edu">Formación</a>
           <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
-          <a href="#escritura" data-i18n="nav_writing">Escritura</a>
         </div>
 
         <div class="nav-actions">
@@ -667,18 +656,14 @@
 
     <section id="capacitacion" class="section-panel">
       <h2 class="section-title">
-        <span data-i18n="sec_cap">Capacitación Especializada e Idiomas</span>
+        <span data-i18n="sec_cap">Capacitación Especializada</span>
       </h2>
       <div class="ledger-list">
         <article class="ledger-row">
           <div class="ledger-header">
             <div class="ledger-identity">
-              <span class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#13294b"/>
-                  <circle cx="12" cy="12" r="5.5" stroke="#f7f3ea" stroke-width="2"/>
-                  <path d="M9.5 12H14.5M12 9.5V14.5" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
-                </svg>
+              <span class="org-logo">
+                <img src="BCR.png?v=20270101" alt="Logo Bolsa de Comercio de Rosario" />
               </span>
               <span class="ledger-title" data-i18n="cap_bcr">Programa de Formación — Bolsa de Comercio de Rosario (BCR)</span>
             </div>
@@ -694,30 +679,27 @@
         <article class="ledger-row">
           <div class="ledger-header">
             <div class="ledger-identity">
-              <span class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#2563eb"/>
-                  <path d="M12 5.5L17.5 17L12 14L6.5 17L12 5.5Z" fill="#ffffff"/>
-                </svg>
+              <span class="org-logo">
+                <img src="CONAE.png?v=20270101" alt="Logo CONAE" />
               </span>
-              <span class="ledger-title" data-i18n="cap_conae">Economía Espacial — CONAE</span>
+              <span class="ledger-title" data-i18n="cap_conae">Taller de Creación de Negocios en Economías del Espacio — CONAE</span>
             </div>
             <span class="ledger-period">Ago. – Nov. 2025</span>
           </div>
           <p class="ledger-desc" data-i18n="cap_conae_desc">
-            Taller con enfoque analítico y aplicado sobre diseño, validación de viabilidad y estructuración de modelos
-            de negocios vinculados a información geoespacial y ecosistemas de la Economía del Espacio.
+            Taller orientado a vincular los fundamentos científicos y tecnológicos del entorno espacial, la arquitectura
+            y componentes de los sistemas espaciales, la historia del sector en Argentina y el paradigma New Space con
+            la construcción de iniciativas viables. Integra nociones de política y derecho espacial, exploración de
+            mercado, segmentación de clientes, diseño de Business Model Canvas, definición de MVP, estrategias de
+            pricing y proyección de flujo de fondos.
           </p>
         </article>
 
         <article class="ledger-row">
           <div class="ledger-header">
             <div class="ledger-identity">
-              <span class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f2952"/>
-                  <path d="M6.5 16V9.5L12 6.5L17.5 9.5V16" stroke="#dbeafe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+              <span class="org-logo">
+                <img src="rosental.png?v=20270101" alt="Logo Rosental Inversiones" />
               </span>
               <span class="ledger-title" data-i18n="cap_rosental">Programa de Formación en Mercados de Capitales — Rosental Inversiones &amp; BCR</span>
             </div>
@@ -733,21 +715,56 @@
         <article class="ledger-row">
           <div class="ledger-header">
             <div class="ledger-identity">
-              <span class="org-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="2" width="20" height="20" rx="5" fill="#1a3f7a"/>
-                  <circle cx="12" cy="12" r="6" stroke="#f7f3ea" stroke-width="1.8"/>
-                  <path d="M6 12H18M12 6C13.8 8.2 13.8 15.8 12 18M12 6C10.2 8.2 10.2 15.8 12 18" stroke="#dbeafe" stroke-width="1.5"/>
-                </svg>
+              <span class="org-logo">
+                <img src="BCR.png?v=20270101" alt="Logo Bolsa de Comercio de Rosario" />
               </span>
-              <span class="ledger-title" data-i18n="cap_lang">Idiomas — Cambridge Assessment English &amp; Goethe-Institut Rosario</span>
+              <span class="ledger-title" data-i18n="cap_grains">Comercialización de granos — Bolsa de Comercio de Rosario</span>
+            </div>
+            <span class="ledger-period">Sept. 2022</span>
+          </div>
+          <p class="ledger-desc" data-i18n="cap_grains_desc">
+            Curso certificado en comercialización agroindustrial con foco en cadenas de granos, formación de precios,
+            estándares de calidad, contratos, logística y mecanismos de operación del mercado físico y a término.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="idiomas" class="section-panel">
+      <h2 class="section-title">
+        <span data-i18n="sec_lang">Idiomas</span>
+      </h2>
+      <div class="ledger-list">
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo">
+                <img src="goethe.png?v=20270101" alt="Logo Goethe-Institut Rosario" />
+              </span>
+              <span class="ledger-title" data-i18n="lang_de">Alemán B1 — Goethe-Institut Rosario</span>
             </div>
             <span class="ledger-period">2018 – 2021</span>
           </div>
-          <p class="ledger-desc" data-i18n="cap_lang_desc">
-            Inglés nivel B2 certificado mediante Examination for the Certificate of Competency in English (ECCE,
-            Cambridge University Press &amp; Assessment, 2019) y alemán nivel B2 cursado en Goethe-Institut Rosario
-            (2018–2021), con capacidad de lectura técnica y documentación internacional.
+          <p class="ledger-desc" data-i18n="lang_de_desc">
+            Formación en idioma alemán con nivel B1 acreditado en el marco institucional de Goethe-Institut Rosario,
+            con comprensión lectora, redacción estructurada e intercambio en contextos académicos y profesionales.
+          </p>
+        </article>
+
+        <article class="ledger-row">
+          <div class="ledger-header">
+            <div class="ledger-identity">
+              <span class="org-logo">
+                <img src="aricana.jpg?v=20270101" alt="Logo Aricana / Cambridge Assessment English" />
+              </span>
+              <span class="ledger-title" data-i18n="lang_en">Inglés B2 — Cambridge Assessment English (ECCE) · Aricana</span>
+            </div>
+            <span class="ledger-period">2019</span>
+          </div>
+          <p class="ledger-desc" data-i18n="lang_en_desc">
+            Certificación internacional B2 mediante Examination for the Certificate of Competency in English (ECCE,
+            Cambridge University Press &amp; Assessment), respaldada por formación en Aricana, con solvencia para
+            bibliografía técnica, reportes económicos y documentación en inglés.
           </p>
         </article>
       </div>
@@ -790,26 +807,6 @@
           </div>
           <p data-i18n="proj_eda_desc">
             Análisis exploratorio de series públicas, mercados financieros, derivados y cadenas agroindustriales.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="escritura" class="section-panel">
-      <h2 class="section-title">
-        <span data-i18n="sec_writing">Escritura e Investigaciones Corrientes</span>
-      </h2>
-      <div class="grid-2">
-        <article class="card">
-          <span class="card-title" data-i18n="wr_1_title">Notas de Coyuntura y Mercados</span>
-          <p data-i18n="wr_1_desc">
-            Publicaciones técnicas breves sobre liquidez, curva de rendimientos, coberturas y dinámica de precios.
-          </p>
-        </article>
-        <article class="card">
-          <span class="card-title" data-i18n="wr_2_title">Documentación Reproducible</span>
-          <p data-i18n="wr_2_desc">
-            Cuadernos y reportes con trazabilidad metodológica para investigaciones de la carrera y la maestría.
           </p>
         </article>
       </div>
@@ -860,8 +857,8 @@
       es: {
         nav_about: "Sobre mí",
         nav_exp: "Experiencia",
+        nav_edu: "Formación",
         nav_projects: "Proyectos",
-        nav_writing: "Escritura",
         btn_contact: "Contactar",
         hero_eyebrow: "ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS",
         hero_desc: "Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.",
@@ -878,15 +875,20 @@
         edu_degree_desc: "Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica, microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis estadístico en R, orientada a la evaluación empírica de agregados y mercados.",
         edu_school: "Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato",
         edu_school_desc: "Educación secundaria con orientación económica y contable, consolidando desde etapas tempranas el orden documental, la lectura de estados contables básicos y el razonamiento cuantitativo aplicado a organizaciones.",
-        sec_cap: "Capacitación Especializada e Idiomas",
+        sec_cap: "Capacitación Especializada",
         cap_bcr: "Programa de Formación — Bolsa de Comercio de Rosario (BCR)",
         cap_bcr_desc: "Cursado y aprobación de las tres etapas del programa con foco en mercados de capitales, instrumentos derivados, estrategias de cobertura, dinámica de comercialización de granos y ganadería, finanzas cuantitativas y esquemas de finanzas estructuradas y securitización.",
-        cap_conae: "Economía Espacial — CONAE",
-        cap_conae_desc: "Taller con enfoque analítico y aplicado sobre diseño, validación de viabilidad y estructuración de modelos de negocios vinculados a información geoespacial y ecosistemas de la Economía del Espacio.",
+        cap_conae: "Taller de Creación de Negocios en Economías del Espacio — CONAE",
+        cap_conae_desc: "Taller orientado a vincular los fundamentos científicos y tecnológicos del entorno espacial, la arquitectura y componentes de los sistemas espaciales, la historia del sector en Argentina y el paradigma New Space con la construcción de iniciativas viables. Integra nociones de política y derecho espacial, exploración de mercado, segmentación de clientes, diseño de Business Model Canvas, definición de MVP, estrategias de pricing y proyección de flujo de fondos.",
         cap_rosental: "Programa de Formación en Mercados de Capitales — Rosental Inversiones & BCR",
         cap_rosental_desc: "Capacitación integral sobre mercados primarios y secundarios, operatoria de derivados, financiamiento PyME, valuación y análisis de renta fija y renta variable, fondos comunes de inversión, fideicomisos y procesos de backoffice bursátil.",
-        cap_lang: "Idiomas — Cambridge Assessment English & Goethe-Institut Rosario",
-        cap_lang_desc: "Inglés nivel B2 certificado mediante Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment, 2019) y alemán nivel B2 cursado en Goethe-Institut Rosario (2018–2021), con capacidad de lectura técnica y documentación internacional.",
+        cap_grains: "Comercialización de granos — Bolsa de Comercio de Rosario",
+        cap_grains_desc: "Curso certificado en comercialización agroindustrial con foco en cadenas de granos, formación de precios, estándares de calidad, contratos, logística y mecanismos de operación del mercado físico y a término.",
+        sec_lang: "Idiomas",
+        lang_de: "Alemán B1 — Goethe-Institut Rosario",
+        lang_de_desc: "Formación en idioma alemán con nivel B1 acreditado en el marco institucional de Goethe-Institut Rosario, con comprensión lectora, redacción estructurada e intercambio en contextos académicos y profesionales.",
+        lang_en: "Inglés B2 — Cambridge Assessment English (ECCE) · Aricana",
+        lang_en_desc: "Certificación internacional B2 mediante Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment), respaldada por formación en Aricana, con solvencia para bibliografía técnica, reportes económicos y documentación en inglés.",
         sec_projects: "Proyectos y Tesis",
         proj_tronador: "Hackatón de alta competitividad local e internacional junto a ingenieros y licenciados de múltiples ramas; simulador interactivo basado en datos abiertos.",
         proj_thesis_title: "Tesis de Grado y Maestría",
@@ -895,11 +897,6 @@
         proj_eda_title: "Exploración de Datos en R",
         badge_cont: "Continuo",
         proj_eda_desc: "Análisis exploratorio de series públicas, mercados financieros, derivados y cadenas agroindustriales.",
-        sec_writing: "Escritura e Investigaciones Corrientes",
-        wr_1_title: "Notas de Coyuntura y Mercados",
-        wr_1_desc: "Publicaciones técnicas breves sobre liquidez, curva de rendimientos, coberturas y dinámica de precios.",
-        wr_2_title: "Documentación Reproducible",
-        wr_2_desc: "Cuadernos y reportes con trazabilidad metodológica para investigaciones de la carrera y la maestría.",
         sec_contact: "Contacto",
         lbl_email: "Email",
         lbl_phone: "Teléfono",
@@ -909,8 +906,8 @@
       en: {
         nav_about: "About",
         nav_exp: "Experience",
+        nav_edu: "Education",
         nav_projects: "Projects",
-        nav_writing: "Writing",
         btn_contact: "Contact",
         hero_eyebrow: "ECONOMICS · MARKETS · DATA EXPLORATION",
         hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as a market trader at Creva and a focus on statistical exploration in R, capital markets, and reproducible research.",
@@ -927,15 +924,20 @@
         edu_degree_desc: "Undergraduate degree at Universidad Nacional de Rosario with strong foundations in macroeconomic theory, microeconomics, corporate finance, monetary policy, applied econometrics, and statistical analysis in R.",
         edu_school: "High School Diploma in Economics & Administration — EESOPI No. 3086 Colegio San Ramón Nonato",
         edu_school_desc: "Secondary education with an economics and accounting track, building early rigor in documentation, basic financial statements, and quantitative reasoning for organizations.",
-        sec_cap: "Specialized Training & Languages",
+        sec_cap: "Specialized Training",
         cap_bcr: "Training Program — Bolsa de Comercio de Rosario (BCR)",
         cap_bcr_desc: "Completion of all three program stages covering capital markets, derivatives, hedging strategies, grain and livestock commercialization dynamics, quantitative finance, and structured finance / securitization.",
-        cap_conae: "Space Economy — CONAE",
-        cap_conae_desc: "Analytical workshop on designing, validating feasibility, and structuring business models connected to geospatial intelligence and Space Economy ecosystems.",
+        cap_conae: "Business Creation Workshop in Space Economies — CONAE",
+        cap_conae_desc: "Workshop connecting the scientific and technological foundations of the space environment, space system architecture and components, Argentina's space sector history, and the New Space paradigm with viable venture design. Covers space policy and law, market exploration, customer segmentation, Business Model Canvas, MVP scoping, pricing strategy, and cash-flow projections.",
         cap_rosental: "Capital Markets Training Program — Rosental Inversiones & BCR",
         cap_rosental_desc: "Comprehensive training across primary and secondary markets, derivatives trading, SME financing, fixed-income and equity analysis, mutual funds, trusts, and exchange back-office workflows.",
-        cap_lang: "Languages — Cambridge Assessment English & Goethe-Institut Rosario",
-        cap_lang_desc: "English B2 certified via Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment, 2019) and German B2 completed at Goethe-Institut Rosario (2018–2021), supporting technical reading and international documentation.",
+        cap_grains: "Grain Marketing — Bolsa de Comercio de Rosario",
+        cap_grains_desc: "Certified agribusiness course covering grain value chains, price discovery, quality standards, contracts, logistics, and cash/futures market execution.",
+        sec_lang: "Languages",
+        lang_de: "German B1 — Goethe-Institut Rosario",
+        lang_de_desc: "German language training at B1 level within Goethe-Institut Rosario, supporting reading comprehension, structured writing, and academic or professional exchange.",
+        lang_en: "English B2 — Cambridge Assessment English (ECCE) · Aricana",
+        lang_en_desc: "International B2 certification via Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment), supported by coursework at Aricana, with fluency for technical literature, economic reports, and documentation.",
         sec_projects: "Projects & Theses",
         proj_tronador: "Highly competitive local and international hackathon alongside engineers and graduates from multiple fields; interactive simulator built on open data.",
         proj_thesis_title: "Undergraduate & Master's Theses",
@@ -944,11 +946,6 @@
         proj_eda_title: "Data Exploration in R",
         badge_cont: "Ongoing",
         proj_eda_desc: "Exploratory analysis of public series, financial markets, derivatives, and agribusiness value chains.",
-        sec_writing: "Writing & Current Research",
-        wr_1_title: "Market & Policy Notes",
-        wr_1_desc: "Concise technical notes on liquidity, yield dynamics, hedging, and price behavior.",
-        wr_2_title: "Reproducible Documentation",
-        wr_2_desc: "Notebooks and reports with methodological traceability for degree and graduate research.",
         sec_contact: "Contact",
         lbl_email: "Email",
         lbl_phone: "Phone",
