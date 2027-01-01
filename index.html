@@ -34,7 +34,6 @@
       overflow-x: clip;
     }
 
-    /* Barra superior de progreso de lectura */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -47,7 +46,6 @@
       transition: width 0.08s linear;
     }
 
-    /* Capas de efectos visuales */
     .fx-canvas {
       position: fixed;
       inset: 0;
@@ -69,7 +67,6 @@
       z-index: 1;
     }
 
-    /* Franja superior azul + barra de navegación */
     .top-stripe {
       position: sticky;
       top: 0;
@@ -98,6 +95,7 @@
       letter-spacing: 0.02em;
       font-size: 1rem;
       position: relative;
+      cursor: pointer;
     }
 
     .brand::after {
@@ -191,7 +189,6 @@
       box-shadow: 0 10px 20px rgba(19, 41, 75, 0.22);
     }
 
-    /* Contenedor de ancho completo */
     .page-shell {
       position: relative;
       z-index: 2;
@@ -202,7 +199,6 @@
       gap: clamp(36px, 5vw, 60px);
     }
 
-    /* Hero editorial sin recuadro exterior */
     .hero-editorial {
       position: relative;
       display: grid;
@@ -267,14 +263,8 @@
       object-fit: cover;
       object-position: center 16%;
       display: block;
-      transition: transform 0.45s ease;
     }
 
-    .hero-photo-card:hover {
-      box-shadow: 0 30px 60px -18px rgba(15, 41, 82, 0.44);
-    }
-
-    /* Secciones abiertas */
     .section-panel {
       background: transparent;
       border: 0;
@@ -301,7 +291,6 @@
       font-size: 1.42rem;
     }
 
-    /* Filas editoriales alargadas */
     .ledger-list {
       display: flex;
       flex-direction: column;
@@ -313,10 +302,7 @@
       transition: background 0.22s ease, padding-left 0.22s ease;
     }
 
-    .ledger-row:last-child {
-      border-bottom: 0;
-    }
-
+    .ledger-row:last-child { border-bottom: 0; }
     .ledger-row:hover {
       background: rgba(255, 255, 255, 0.68);
       padding-left: 16px;
@@ -353,9 +339,7 @@
       padding: 4px;
     }
 
-    .org-logo--dark {
-      background: #0f2952;
-    }
+    .org-logo--dark { background: #0f2952; }
 
     .org-logo img {
       width: 100%;
@@ -387,7 +371,6 @@
       max-width: 112ch;
     }
 
-    /* Grilla de tarjetas solo para ítems de Proyectos */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -402,18 +385,11 @@
       padding: 22px 24px;
       box-shadow: 0 12px 28px -20px rgba(15, 41, 82, 0.28);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      transform-style: preserve-3d;
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.12), transparent 65%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .card:hover {
@@ -421,8 +397,6 @@
       border-color: var(--azul-acento);
       box-shadow: 0 18px 34px rgba(15, 41, 82, 0.15);
     }
-
-    .card:hover::after { opacity: 1; }
 
     .card-top {
       display: flex;
@@ -450,21 +424,174 @@
     }
 
     .card p {
-      margin: 6px 0 0;
+      margin: 0;
       color: var(--texto-suave);
       font-size: 0.95rem;
       line-height: 1.55;
     }
 
-    .card a {
+    .card-cta {
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--azul-acento);
-      font-weight: 600;
-      text-decoration: none;
     }
 
-    .card a:hover { text-decoration: underline; }
+    /* Vista interna de pestañas de Proyectos y Tesis */
+    .project-workspace {
+      display: none;
+      flex-direction: column;
+      gap: 28px;
+    }
 
-    /* Grilla de contacto */
+    .project-workspace.active { display: flex; }
+
+    .workspace-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--crema-oscuro);
+    }
+
+    .btn-back {
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      color: var(--azul-marino);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--azul-marino);
+      color: var(--blanco);
+    }
+
+    .project-tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-tab-btn {
+      border: 1px solid var(--borde);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--azul-marino);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .project-tab-btn.active {
+      background: var(--azul-acento);
+      border-color: var(--azul-acento);
+      color: var(--blanco);
+    }
+
+    .project-article {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--borde);
+      border-radius: 22px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--sombra);
+      display: none;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .project-article.active { display: flex; }
+
+    .project-article h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--azul-marino);
+    }
+
+    .project-article p {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: var(--texto-suave);
+      max-width: 92ch;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .media-slot {
+      border: 1px dashed rgba(15, 41, 82, 0.28);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--crema);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .media-slot img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: var(--azul-marino);
+      font-weight: 600;
+    }
+
+    .video-embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      background: #0f172a;
+    }
+
+    .video-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .resource-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .resource-links a {
+      text-decoration: none;
+      background: var(--azul-marino);
+      color: var(--blanco);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .resource-links a:hover { background: var(--azul-acento); }
+
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -482,13 +609,6 @@
       justify-content: center;
       gap: 10px;
       box-shadow: 0 12px 28px -20px rgba(15, 41, 82, 0.28);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .contact-tile:hover {
-      transform: translateY(-3px);
-      border-color: var(--azul-acento);
-      box-shadow: 0 16px 32px -16px rgba(15, 41, 82, 0.28);
     }
 
     .contact-label {
@@ -514,6 +634,8 @@
       text-decoration: underline;
     }
 
+    .hidden-view { display: none !important; }
+
     @media (max-width: 1024px) {
       .hero-editorial { grid-template-columns: 1fr; }
       .hero-photo-card { max-width: 380px; margin: 0 auto; }
@@ -523,7 +645,7 @@
     @media (max-width: 720px) {
       .hero-name { white-space: normal; }
       .ledger-desc { margin-left: 0; }
-      .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3, .contact-grid, .media-grid { grid-template-columns: 1fr; }
       .nav-links { gap: 12px; }
     }
   </style>
@@ -535,14 +657,14 @@
 
   <div class="top-stripe">
     <nav class="navbar" aria-label="Navegación principal">
-      <a href="#sobre-mi" class="brand">Esteban Bergia</a>
+      <a href="#sobre-mi" class="brand" id="brandHome">Esteban Bergia</a>
 
       <div class="nav-right">
         <div class="nav-links">
-          <a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a>
-          <a href="#experiencia" data-i18n="nav_exp">Experiencia</a>
-          <a href="#formacion" data-i18n="nav_edu">Formación</a>
-          <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+          <a href="#sobre-mi" data-nav-section="sobre-mi" data-i18n="nav_about">Sobre mí</a>
+          <a href="#experiencia" data-nav-section="experiencia" data-i18n="nav_exp">Experiencia</a>
+          <a href="#formacion" data-nav-section="formacion" data-i18n="nav_edu">Formación</a>
+          <a href="#proyectos" data-nav-section="proyectos" data-i18n="nav_projects">Proyectos</a>
         </div>
 
         <div class="nav-actions">
@@ -550,306 +672,365 @@
             <button type="button" class="lang-btn" id="btn-en" data-lang="en">EN</button>
             <button type="button" class="lang-btn active" id="btn-es" data-lang="es">ES</button>
           </div>
-          <a href="#contacto" class="btn-contact" data-i18n="btn_contact">Contactar</a>
+          <a href="#contacto" data-nav-section="contacto" class="btn-contact" data-i18n="btn_contact">Contactar</a>
         </div>
       </div>
     </nav>
   </div>
 
   <div class="page-shell">
-    <section id="sobre-mi" class="hero-editorial">
-      <div>
-        <div class="eyebrow" data-i18n="hero_eyebrow">ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS</div>
-        <h1 class="hero-name">Esteban Mario Bergia</h1>
-        <p class="hero-desc" data-i18n="hero_desc">
-          Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil
-          en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.
+    <!-- VISTA PRINCIPAL DEL PORTAFOLIO -->
+    <div id="portfolioView" style="display:flex;flex-direction:column;gap:clamp(36px, 5vw, 60px);">
+      <section id="sobre-mi" class="hero-editorial">
+        <div>
+          <div class="eyebrow" data-i18n="hero_eyebrow">ECONOMÍA · MERCADOS · PYTHON Y DATOS</div>
+          <h1 class="hero-name">Esteban Mario Bergia</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil
+            en Creva y formación principal en Python para análisis estadístico, exploración de datos, mercados de
+            capitales y flujos reproducibles (con apoyo complementario en R).
+          </p>
+          <p class="hero-location" data-i18n="hero_location">Rosario, Santa Fe, Argentina · Python · Mercados · Minería de Datos</p>
+        </div>
+
+        <div class="hero-photo-card" id="tiltPhoto">
+          <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg?v=20270101" alt="Esteban Mario Bergia" />
+        </div>
+      </section>
+
+      <section id="experiencia" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_exp">Experiencia</span></h2>
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo org-logo--dark">
+                  <img src="Creva.png?v=20270101" alt="Logo Creva" />
+                </span>
+                <span class="ledger-title" data-i18n="exp_role">Operador Bursátil — Creva</span>
+              </div>
+              <span class="ledger-period" data-i18n="exp_date">Ene. 2026 – Actualidad</span>
+            </div>
+            <p class="ledger-desc" data-i18n="exp_desc">
+              Ejecución, seguimiento y control operativo en mercados financieros; análisis continuo de cotizaciones,
+              profundidad de mercado, liquidez intradiaria y gestión disciplinada de órdenes bajo criterios estrictos
+              de administración del riesgo, trazabilidad de operaciones y coordinación con mesas y áreas de soporte.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="formacion" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_edu">Formación Académica</span></h2>
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="UTN_logo.jpg?v=20270101" alt="Logo UTN" /></span>
+                <span class="ledger-title" data-i18n="edu_master">Maestría en Minería de Datos — UTN</span>
+              </div>
+              <span class="ledger-period" data-i18n="edu_master_date">2026 – Actualidad</span>
+            </div>
+            <p class="ledger-desc" data-i18n="edu_master_desc">
+              Formación de posgrado en la Universidad Tecnológica Nacional orientada a la exploración avanzada de datos,
+              preprocesamiento de grandes volúmenes de información, aprendizaje estadístico, validación de modelos y
+              programación analítica en Python (con apoyo complementario en R) aplicada a series económicas y financieras.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="UNR.jpg?v=20270101" alt="Logo UNR" /></span>
+                <span class="ledger-title" data-i18n="edu_degree">Licenciatura en Economía — UNR</span>
+              </div>
+              <span class="ledger-period">2020 – 2025</span>
+            </div>
+            <p class="ledger-desc" data-i18n="edu_degree_desc">
+              Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica,
+              microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis cuantitativo
+              con Python y herramientas estadísticas orientadas a la evaluación empírica de agregados y mercados.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo org-logo--dark"><img src="CSR.png?v=20270101" alt="Logo Colegio San Ramón Nonato" /></span>
+                <span class="ledger-title" data-i18n="edu_school">Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato</span>
+              </div>
+              <span class="ledger-period">2014 – 2018</span>
+            </div>
+            <p class="ledger-desc" data-i18n="edu_school_desc">
+              Educación secundaria con orientación económica y contable, consolidando desde etapas tempranas el orden
+              documental, la lectura de estados contables básicos y el razonamiento cuantitativo aplicado a organizaciones.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="capacitacion" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_cap">Capacitación Especializada</span></h2>
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="BCR.png?v=20270101" alt="Logo Bolsa de Comercio de Rosario" /></span>
+                <span class="ledger-title" data-i18n="cap_bcr">Programa de Formación — Bolsa de Comercio de Rosario (BCR)</span>
+              </div>
+              <span class="ledger-period">May. – Nov. 2025</span>
+            </div>
+            <p class="ledger-desc" data-i18n="cap_bcr_desc">
+              Cursado y aprobación de las tres etapas del programa con foco en mercados de capitales, instrumentos
+              derivados, estrategias de cobertura, dinámica de comercialización de granos y ganadería, finanzas
+              cuantitativas y esquemas de finanzas estructuradas y securitización.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="CONAE.png?v=20270101" alt="Logo CONAE" /></span>
+                <span class="ledger-title" data-i18n="cap_conae">Taller de Creación de Negocios en Economías del Espacio — CONAE</span>
+              </div>
+              <span class="ledger-period">Ago. – Nov. 2025</span>
+            </div>
+            <p class="ledger-desc" data-i18n="cap_conae_desc">
+              Taller orientado a vincular los fundamentos científicos y tecnológicos del entorno espacial, la arquitectura
+              y componentes de los sistemas espaciales, la historia del sector en Argentina y el paradigma New Space con
+              la construcción de iniciativas viables. Integra nociones de política y derecho espacial, exploración de
+              mercado, segmentación de clientes, diseño de Business Model Canvas, definición de MVP, estrategias de
+              pricing y proyección de flujo de fondos.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="rosental.png?v=20270101" alt="Logo Rosental Inversiones" /></span>
+                <span class="ledger-title" data-i18n="cap_rosental">Programa de Formación en Mercados de Capitales — Rosental Inversiones &amp; BCR</span>
+              </div>
+              <span class="ledger-period">Abr. – May. 2025</span>
+            </div>
+            <p class="ledger-desc" data-i18n="cap_rosental_desc">
+              Capacitación integral sobre mercados primarios y secundarios, operatoria de derivados, financiamiento PyME,
+              valuación y análisis de renta fija y renta variable, fondos comunes de inversión, fideicomisos y procesos de
+              <em>backoffice</em> bursátil.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="BCR.png?v=20270101" alt="Logo Bolsa de Comercio de Rosario" /></span>
+                <span class="ledger-title" data-i18n="cap_grains">Comercialización de granos — Bolsa de Comercio de Rosario</span>
+              </div>
+              <span class="ledger-period">Sept. 2022</span>
+            </div>
+            <p class="ledger-desc" data-i18n="cap_grains_desc">
+              Curso certificado en comercialización agroindustrial con foco en cadenas de granos, formación de precios,
+              estándares de calidad, contratos, logística y mecanismos de operación del mercado físico y a término.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="idiomas" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_lang">Idiomas</span></h2>
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="goethe.png?v=20270101" alt="Logo Goethe-Institut Rosario" /></span>
+                <span class="ledger-title" data-i18n="lang_de">Alemán B1 — Goethe-Institut Rosario</span>
+              </div>
+              <span class="ledger-period">2018 – 2021</span>
+            </div>
+            <p class="ledger-desc" data-i18n="lang_de_desc">
+              Formación en idioma alemán con nivel B1 acreditado en el marco institucional de Goethe-Institut Rosario,
+              con comprensión lectora, redacción estructurada e intercambio en contextos académicos y profesionales.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="aricana.jpg?v=20270101" alt="Logo Aricana / Cambridge Assessment English" /></span>
+                <span class="ledger-title" data-i18n="lang_en">Inglés B2 — Cambridge Assessment English (ECCE) · Aricana</span>
+              </div>
+              <span class="ledger-period">2019</span>
+            </div>
+            <p class="ledger-desc" data-i18n="lang_en_desc">
+              Certificación internacional B2 mediante Examination for the Certificate of Competency in English (ECCE,
+              Cambridge University Press &amp; Assessment), respaldada por formación en Aricana, con solvencia para
+              bibliografía técnica, reportes económicos y documentación en inglés.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="proyectos" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_projects">Proyectos y Tesis</span></h2>
+        <div class="grid-3">
+          <article class="card" data-open-tab="nasa">
+            <div>
+              <div class="card-top">
+                <span class="card-title">NASA Space Apps — Tronador</span>
+                <span class="badge">2026</span>
+              </div>
+              <p data-i18n="proj_tronador">
+                Hackatón de alta competitividad local e internacional; simulador interactivo, crónica completa,
+                cobertura de La Capital y Telefe Rosario.
+              </p>
+            </div>
+            <span class="card-cta" data-i18n="open_tab">Abrir pestaña interna →</span>
+          </article>
+
+          <article class="card" data-open-tab="tesis">
+            <div>
+              <div class="card-top">
+                <span class="card-title" data-i18n="proj_thesis_title">Tesis de Grado y Maestría</span>
+                <span class="badge" data-i18n="badge_repo">Repositorio</span>
+              </div>
+              <p data-i18n="proj_thesis_desc">
+                Espacio reservado para resúmenes ejecutivos, metodología econométrica, archivos PDF y scripts reproducibles en Python.
+              </p>
+            </div>
+            <span class="card-cta" data-i18n="open_tab">Abrir pestaña interna →</span>
+          </article>
+
+          <article class="card" data-open-tab="exploracion">
+            <div>
+              <div class="card-top">
+                <span class="card-title" data-i18n="proj_eda_title">Exploración de Datos</span>
+                <span class="badge" data-i18n="badge_cont">Continuo</span>
+              </div>
+              <p data-i18n="proj_eda_desc">
+                Análisis exploratorio de series públicas, mercados financieros, derivados y cadenas agroindustriales con enfoque en Python.
+              </p>
+            </div>
+            <span class="card-cta" data-i18n="open_tab">Abrir pestaña interna →</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="contacto" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_contact">Contacto</span></h2>
+        <div class="contact-grid">
+          <div class="contact-tile">
+            <div class="contact-label"><span data-i18n="lbl_email">Email</span></div>
+            <div class="contact-value"><a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a></div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-label"><span data-i18n="lbl_phone">Teléfono</span></div>
+            <div class="contact-value">3413100601</div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-label"><span>LinkedIn</span></div>
+            <div class="contact-value"><a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">linkedin.com/in/esteban-bergia</a></div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-label"><span data-i18n="lbl_location">Ubicación</span></div>
+            <div class="contact-value" data-i18n="val_location">Rosario, Santa Fe, Argentina</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VISTA INTERNA DE PESTAÑAS (NO DE NAVEGADOR) -->
+    <div id="projectWorkspace" class="project-workspace" aria-live="polite">
+      <div class="workspace-topbar">
+        <button type="button" class="btn-back" id="btnBackPortfolio" data-i18n="btn_back">← Volver al portafolio</button>
+        <div class="project-tabs" role="tablist" aria-label="Pestañas de proyectos y tesis">
+          <button type="button" class="project-tab-btn" data-tab="nasa">NASA Space Apps — Tronador</button>
+          <button type="button" class="project-tab-btn" data-tab="tesis" data-i18n="proj_thesis_title">Tesis de Grado y Maestría</button>
+          <button type="button" class="project-tab-btn" data-tab="exploracion" data-i18n="proj_eda_title">Exploración de Datos</button>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 1: NASA SPACE APPS -->
+      <article class="project-article" id="tab-nasa">
+        <div class="card-top">
+          <span class="badge">NASA Space Apps Challenge · 2026</span>
+          <span class="ledger-period">Rosario, Santa Fe</span>
+        </div>
+        <h1>NASA Space Apps — Tronador</h1>
+        <p>
+          La participación en el NASA Space Apps Challenge reunió a equipos interdisciplinarios de estudiantes,
+          ingenieros y graduados en Rosario para resolver desafíos vinculados a sistemas espaciales, simulación y
+          toma de decisiones bajo restricciones críticas. En la edición local —celebrada en UCEL— dos equipos de la
+          ciudad fueron seleccionados como nominados globales frente a más de 500 ciudades participantes.
         </p>
-        <p class="hero-location" data-i18n="hero_location">Rosario, Santa Fe, Argentina · R · Mercados · Minería de Datos</p>
-      </div>
+        <p>
+          En el proyecto <strong>Tronador</strong> se trabajó sobre un simulador interactivo apoyado en datos abiertos,
+          con énfasis en estructuración de escenarios, claridad visual y validación del modelo conceptual. Paralelamente,
+          la cobertura mediática regional documentó tanto la dinámica de la hackatón como los desafíos de monitoreo y
+          simulación espacial.
+        </p>
 
-      <div class="hero-photo-card" id="tiltPhoto">
-        <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg?v=20270101" alt="Esteban Mario Bergia" />
-      </div>
-    </section>
-
-    <section id="experiencia" class="section-panel">
-      <h2 class="section-title">
-        <span data-i18n="sec_exp">Experiencia</span>
-      </h2>
-      <div class="ledger-list">
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo org-logo--dark">
-                <img src="Creva.png?v=20270101" alt="Logo Creva" />
-              </span>
-              <span class="ledger-title" data-i18n="exp_role">Operador Bursátil — Creva</span>
-            </div>
-            <span class="ledger-period" data-i18n="exp_date">Ene. 2026 – Actualidad</span>
+        <div class="media-grid">
+          <div class="media-slot">
+            <img src="tronador-1.jpg?v=20270101" alt="Registro visual del equipo y simulador Tronador" onerror="this.style.display='none'" />
+            <div class="media-caption">Registro del equipo / Simulador Tronador (subir <code>tronador-1.jpg</code> al repo)</div>
           </div>
-          <p class="ledger-desc" data-i18n="exp_desc">
-            Ejecución, seguimiento y control operativo en mercados financieros; análisis continuo de cotizaciones,
-            profundidad de mercado, liquidez intradiaria y gestión disciplinada de órdenes bajo criterios estrictos
-            de administración del riesgo, trazabilidad de operaciones y coordinación con mesas y áreas de soporte.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="formacion" class="section-panel">
-      <h2 class="section-title">
-        <span data-i18n="sec_edu">Formación Académica</span>
-      </h2>
-      <div class="ledger-list">
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo">
-                <img src="UTN_logo.jpg?v=20270101" alt="Logo UTN" />
-              </span>
-              <span class="ledger-title" data-i18n="edu_master">Maestría en Minería de Datos — UTN</span>
-            </div>
-            <span class="ledger-period" data-i18n="edu_master_date">2026 – Actualidad</span>
-          </div>
-          <p class="ledger-desc" data-i18n="edu_master_desc">
-            Formación de posgrado en la Universidad Tecnológica Nacional orientada a la exploración avanzada de datos,
-            preprocesamiento de grandes volúmenes de información, aprendizaje estadístico, validación de modelos y
-            programación analítica en R, con aplicación a series económicas y financieras.
-          </p>
-        </article>
-
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo">
-                <img src="UNR.jpg?v=20270101" alt="Logo UNR" />
-              </span>
-              <span class="ledger-title" data-i18n="edu_degree">Licenciatura en Economía — UNR</span>
-            </div>
-            <span class="ledger-period">2020 – 2025</span>
-          </div>
-          <p class="ledger-desc" data-i18n="edu_degree_desc">
-            Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica,
-            microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis estadístico en R,
-            orientada a la evaluación empírica de agregados y mercados.
-          </p>
-        </article>
-
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo org-logo--dark">
-                <img src="CSR.png?v=20270101" alt="Logo Colegio San Ramón Nonato" />
-              </span>
-              <span class="ledger-title" data-i18n="edu_school">Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato</span>
-            </div>
-            <span class="ledger-period">2014 – 2018</span>
-          </div>
-          <p class="ledger-desc" data-i18n="edu_school_desc">
-            Educación secundaria con orientación económica y contable, consolidando desde etapas tempranas el orden
-            documental, la lectura de estados contables básicos y el razonamiento cuantitativo aplicado a organizaciones.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="capacitacion" class="section-panel">
-      <h2 class="section-title">
-        <span data-i18n="sec_cap">Capacitación Especializada</span>
-      </h2>
-      <div class="ledger-list">
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo">
-                <img src="BCR.png?v=20270101" alt="Logo Bolsa de Comercio de Rosario" />
-              </span>
-              <span class="ledger-title" data-i18n="cap_bcr">Programa de Formación — Bolsa de Comercio de Rosario (BCR)</span>
-            </div>
-            <span class="ledger-period">May. – Nov. 2025</span>
-          </div>
-          <p class="ledger-desc" data-i18n="cap_bcr_desc">
-            Cursado y aprobación de las tres etapas del programa con foco en mercados de capitales, instrumentos
-            derivados, estrategias de cobertura, dinámica de comercialización de granos y ganadería, finanzas
-            cuantitativas y esquemas de finanzas estructuradas y securitización.
-          </p>
-        </article>
-
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo">
-                <img src="CONAE.png?v=20270101" alt="Logo CONAE" />
-              </span>
-              <span class="ledger-title" data-i18n="cap_conae">Taller de Creación de Negocios en Economías del Espacio — CONAE</span>
-            </div>
-            <span class="ledger-period">Ago. – Nov. 2025</span>
-          </div>
-          <p class="ledger-desc" data-i18n="cap_conae_desc">
-            Taller orientado a vincular los fundamentos científicos y tecnológicos del entorno espacial, la arquitectura
-            y componentes de los sistemas espaciales, la historia del sector en Argentina y el paradigma New Space con
-            la construcción de iniciativas viables. Integra nociones de política y derecho espacial, exploración de
-            mercado, segmentación de clientes, diseño de Business Model Canvas, definición de MVP, estrategias de
-            pricing y proyección de flujo de fondos.
-          </p>
-        </article>
-
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo">
-                <img src="rosental.png?v=20270101" alt="Logo Rosental Inversiones" />
-              </span>
-              <span class="ledger-title" data-i18n="cap_rosental">Programa de Formación en Mercados de Capitales — Rosental Inversiones &amp; BCR</span>
-            </div>
-            <span class="ledger-period">Abr. – May. 2025</span>
-          </div>
-          <p class="ledger-desc" data-i18n="cap_rosental_desc">
-            Capacitación integral sobre mercados primarios y secundarios, operatoria de derivados, financiamiento PyME,
-            valuación y análisis de renta fija y renta variable, fondos comunes de inversión, fideicomisos y procesos de
-            <em>backoffice</em> bursátil.
-          </p>
-        </article>
-
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo">
-                <img src="BCR.png?v=20270101" alt="Logo Bolsa de Comercio de Rosario" />
-              </span>
-              <span class="ledger-title" data-i18n="cap_grains">Comercialización de granos — Bolsa de Comercio de Rosario</span>
-            </div>
-            <span class="ledger-period">Sept. 2022</span>
-          </div>
-          <p class="ledger-desc" data-i18n="cap_grains_desc">
-            Curso certificado en comercialización agroindustrial con foco en cadenas de granos, formación de precios,
-            estándares de calidad, contratos, logística y mecanismos de operación del mercado físico y a término.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="idiomas" class="section-panel">
-      <h2 class="section-title">
-        <span data-i18n="sec_lang">Idiomas</span>
-      </h2>
-      <div class="ledger-list">
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo">
-                <img src="goethe.png?v=20270101" alt="Logo Goethe-Institut Rosario" />
-              </span>
-              <span class="ledger-title" data-i18n="lang_de">Alemán B1 — Goethe-Institut Rosario</span>
-            </div>
-            <span class="ledger-period">2018 – 2021</span>
-          </div>
-          <p class="ledger-desc" data-i18n="lang_de_desc">
-            Formación en idioma alemán con nivel B1 acreditado en el marco institucional de Goethe-Institut Rosario,
-            con comprensión lectora, redacción estructurada e intercambio en contextos académicos y profesionales.
-          </p>
-        </article>
-
-        <article class="ledger-row">
-          <div class="ledger-header">
-            <div class="ledger-identity">
-              <span class="org-logo">
-                <img src="aricana.jpg?v=20270101" alt="Logo Aricana / Cambridge Assessment English" />
-              </span>
-              <span class="ledger-title" data-i18n="lang_en">Inglés B2 — Cambridge Assessment English (ECCE) · Aricana</span>
-            </div>
-            <span class="ledger-period">2019</span>
-          </div>
-          <p class="ledger-desc" data-i18n="lang_en_desc">
-            Certificación internacional B2 mediante Examination for the Certificate of Competency in English (ECCE,
-            Cambridge University Press &amp; Assessment), respaldada por formación en Aricana, con solvencia para
-            bibliografía técnica, reportes económicos y documentación en inglés.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="proyectos" class="section-panel">
-      <h2 class="section-title">
-        <span data-i18n="sec_projects">Proyectos y Tesis</span>
-      </h2>
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-top">
-            <span class="card-title">NASA Space Apps — Tronador</span>
-            <span class="badge">2026</span>
-          </div>
-          <p data-i18n="proj_tronador">
-            Hackatón de alta competitividad local e internacional junto a ingenieros y licenciados de múltiples ramas;
-            simulador interactivo basado en datos abiertos.
-          </p>
-          <p>
-            <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer">Demo</a> ·
-            <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">La Capital</a>
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-title" data-i18n="proj_thesis_title">Tesis de Grado y Maestría</span>
-            <span class="badge" data-i18n="badge_repo">Repositorio</span>
-          </div>
-          <p data-i18n="proj_thesis_desc">
-            Espacio reservado para resúmenes ejecutivos, metodología econométrica, archivos PDF y scripts reproducibles en R.
-          </p>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-title" data-i18n="proj_eda_title">Exploración de Datos en R</span>
-            <span class="badge" data-i18n="badge_cont">Continuo</span>
-          </div>
-          <p data-i18n="proj_eda_desc">
-            Análisis exploratorio de series públicas, mercados financieros, derivados y cadenas agroindustriales.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contacto" class="section-panel">
-      <h2 class="section-title">
-        <span data-i18n="sec_contact">Contacto</span>
-      </h2>
-      <div class="contact-grid">
-        <div class="contact-tile">
-          <div class="contact-label">
-            <span data-i18n="lbl_email">Email</span>
-          </div>
-          <div class="contact-value">
-            <a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a>
+          <div class="media-slot">
+            <img src="tronador-2.jpg?v=20270101" alt="Presentación y prototipo en NASA Space Apps Rosario" onerror="this.style.display='none'" />
+            <div class="media-caption">Jornada de hackatón y prototipo (subir <code>tronador-2.jpg</code> al repo)</div>
           </div>
         </div>
 
-        <div class="contact-tile">
-          <div class="contact-label">
-            <span data-i18n="lbl_phone">Teléfono</span>
-          </div>
-          <div class="contact-value">3413100601</div>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/_ZKO_Sm93KE"
+            title="Talento local rumbo a la NASA | TELEFE ROSARIO"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
         </div>
 
-        <div class="contact-tile">
-          <div class="contact-label">
-            <span>LinkedIn</span>
-          </div>
-          <div class="contact-value">
-            <a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">linkedin.com/in/esteban-bergia</a>
-          </div>
+        <div class="resource-links">
+          <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer">Abrir demo interactiva</a>
+          <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">Nota en La Capital</a>
+          <a href="http://www.youtube.com/watch?v=_ZKO_Sm93KE" target="_blank" rel="noopener noreferrer">Ver en YouTube (Telefe Rosario)</a>
         </div>
+      </article>
 
-        <div class="contact-tile">
-          <div class="contact-label">
-            <span data-i18n="lbl_location">Ubicación</span>
-          </div>
-          <div class="contact-value" data-i18n="val_location">Rosario, Santa Fe, Argentina</div>
+      <!-- PESTAÑA 2: TESIS DE GRADO Y MAESTRÍA -->
+      <article class="project-article" id="tab-tesis">
+        <div class="card-top">
+          <span class="badge" data-i18n="badge_repo">Repositorio</span>
+          <span class="ledger-period">Python · Reproducibilidad</span>
         </div>
-      </div>
-    </section>
+        <h1 data-i18n="proj_thesis_title">Tesis de Grado y Maestría</h1>
+        <p>
+          Espacio reservado para resúmenes ejecutivos, metodología econométrica, archivos PDF y scripts reproducibles en
+          Python. La estructura está preparada para alojar pipelines modulares de limpieza, especificación de
+          modelos, pruebas de diagnóstico y exportación verificable de tablas y figuras.
+        </p>
+        <p>
+          En esta pestaña se incorporarán progresivamente los avances de grado (Economía, UNR) y posgrado (Minería de
+          Datos, UTN) con control de versiones, entornos fijados y documentación técnica de cada etapa.
+        </p>
+      </article>
+
+      <!-- PESTAÑA 3: EXPLORACIÓN DE DATOS -->
+      <article class="project-article" id="tab-exploracion">
+        <div class="card-top">
+          <span class="badge" data-i18n="badge_cont">Continuo</span>
+          <span class="ledger-period">Python · Mercados y Series</span>
+        </div>
+        <h1 data-i18n="proj_eda_title">Exploración de Datos</h1>
+        <p>
+          Laboratorio continuo de análisis exploratorio sobre series macroeconómicas, mercados financieros, derivados y
+          cadenas agroindustriales, con predominio de Python (<em>pandas</em>, <em>numpy</em>, <em>scipy</em>,
+          <em>statsmodels</em> y <em>scikit-learn</em>) y apoyo complementario en R cuando el problema lo requiera.
+        </p>
+        <p>
+          Próximamente se sumarán cuadernos comentados, auditorías de calidad de datos, matrices de correlaciones y
+          casos de estudio vinculados a liquidez, cobertura y minería de datos.
+        </p>
+      </article>
+    </div>
   </div>
 
   <script>
@@ -860,9 +1041,9 @@
         nav_edu: "Formación",
         nav_projects: "Proyectos",
         btn_contact: "Contactar",
-        hero_eyebrow: "ECONOMÍA · MERCADOS · EXPLORACIÓN DE DATOS",
-        hero_desc: "Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil en Creva y enfoque en exploración estadística en R, mercados de capitales y proyectos analíticos reproducibles.",
-        hero_location: "Rosario, Santa Fe, Argentina · R · Mercados · Minería de Datos",
+        hero_eyebrow: "ECONOMÍA · MERCADOS · PYTHON Y DATOS",
+        hero_desc: "Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil en Creva y formación principal en Python para análisis estadístico, exploración de datos, mercados de capitales y flujos reproducibles (con apoyo complementario en R).",
+        hero_location: "Rosario, Santa Fe, Argentina · Python · Mercados · Minería de Datos",
         sec_exp: "Experiencia",
         exp_role: "Operador Bursátil — Creva",
         exp_date: "Ene. 2026 – Actualidad",
@@ -870,9 +1051,9 @@
         sec_edu: "Formación Académica",
         edu_master: "Maestría en Minería de Datos — UTN",
         edu_master_date: "2026 – Actualidad",
-        edu_master_desc: "Formación de posgrado en la Universidad Tecnológica Nacional orientada a la exploración avanzada de datos, preprocesamiento de grandes volúmenes de información, aprendizaje estadístico, validación de modelos y programación analítica en R, con aplicación a series económicas y financieras.",
+        edu_master_desc: "Formación de posgrado en la Universidad Tecnológica Nacional orientada a la exploración avanzada de datos, preprocesamiento de grandes volúmenes de información, aprendizaje estadístico, validación de modelos y programación analítica en Python (con apoyo complementario en R) aplicada a series económicas y financieras.",
         edu_degree: "Licenciatura en Economía — UNR",
-        edu_degree_desc: "Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica, microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis estadístico en R, orientada a la evaluación empírica de agregados y mercados.",
+        edu_degree_desc: "Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica, microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis cuantitativo con Python y herramientas estadísticas orientadas a la evaluación empírica de agregados y mercados.",
         edu_school: "Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato",
         edu_school_desc: "Educación secundaria con orientación económica y contable, consolidando desde etapas tempranas el orden documental, la lectura de estados contables básicos y el razonamiento cuantitativo aplicado a organizaciones.",
         sec_cap: "Capacitación Especializada",
@@ -890,13 +1071,15 @@
         lang_en: "Inglés B2 — Cambridge Assessment English (ECCE) · Aricana",
         lang_en_desc: "Certificación internacional B2 mediante Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment), respaldada por formación en Aricana, con solvencia para bibliografía técnica, reportes económicos y documentación en inglés.",
         sec_projects: "Proyectos y Tesis",
-        proj_tronador: "Hackatón de alta competitividad local e internacional junto a ingenieros y licenciados de múltiples ramas; simulador interactivo basado en datos abiertos.",
+        proj_tronador: "Hackatón de alta competitividad local e internacional; simulador interactivo, crónica completa, cobertura de La Capital y Telefe Rosario.",
         proj_thesis_title: "Tesis de Grado y Maestría",
         badge_repo: "Repositorio",
-        proj_thesis_desc: "Espacio reservado para resúmenes ejecutivos, metodología econométrica, archivos PDF y scripts reproducibles en R.",
-        proj_eda_title: "Exploración de Datos en R",
+        proj_thesis_desc: "Espacio reservado para resúmenes ejecutivos, metodología econométrica, archivos PDF y scripts reproducibles en Python.",
+        proj_eda_title: "Exploración de Datos",
         badge_cont: "Continuo",
-        proj_eda_desc: "Análisis exploratorio de series públicas, mercados financieros, derivados y cadenas agroindustriales.",
+        proj_eda_desc: "Análisis exploratorio de series públicas, mercados financieros, derivados y cadenas agroindustriales con enfoque en Python.",
+        open_tab: "Abrir pestaña interna →",
+        btn_back: "← Volver al portafolio",
         sec_contact: "Contacto",
         lbl_email: "Email",
         lbl_phone: "Teléfono",
@@ -909,9 +1092,9 @@
         nav_edu: "Education",
         nav_projects: "Projects",
         btn_contact: "Contact",
-        hero_eyebrow: "ECONOMICS · MARKETS · DATA EXPLORATION",
-        hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as a market trader at Creva and a focus on statistical exploration in R, capital markets, and reproducible research.",
-        hero_location: "Rosario, Santa Fe, Argentina · R · Markets · Data Mining",
+        hero_eyebrow: "ECONOMICS · MARKETS · PYTHON & DATA",
+        hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as a market trader at Creva and primary training in Python for statistical analysis, data exploration, capital markets, and reproducible workflows (with complementary R support).",
+        hero_location: "Rosario, Santa Fe, Argentina · Python · Markets · Data Mining",
         sec_exp: "Experience",
         exp_role: "Market Trader — Creva",
         exp_date: "Jan. 2026 – Present",
@@ -919,16 +1102,16 @@
         sec_edu: "Education",
         edu_master: "M.Sc. in Data Mining — UTN",
         edu_master_date: "2026 – Present",
-        edu_master_desc: "Graduate program at Universidad Tecnológica Nacional focused on advanced data exploration, large-scale preprocessing, statistical learning, model validation, and analytical programming in R applied to economic and financial series.",
+        edu_master_desc: "Graduate program at Universidad Tecnológica Nacional focused on advanced data exploration, large-scale preprocessing, statistical learning, model validation, and analytical programming in Python (with complementary R support) applied to economic and financial series.",
         edu_degree: "B.Sc. in Economics — UNR",
-        edu_degree_desc: "Undergraduate degree at Universidad Nacional de Rosario with strong foundations in macroeconomic theory, microeconomics, corporate finance, monetary policy, applied econometrics, and statistical analysis in R.",
+        edu_degree_desc: "Undergraduate degree at Universidad Nacional de Rosario with strong foundations in macroeconomic theory, microeconomics, corporate finance, monetary policy, applied econometrics, and quantitative analysis in Python.",
         edu_school: "High School Diploma in Economics & Administration — EESOPI No. 3086 Colegio San Ramón Nonato",
         edu_school_desc: "Secondary education with an economics and accounting track, building early rigor in documentation, basic financial statements, and quantitative reasoning for organizations.",
         sec_cap: "Specialized Training",
         cap_bcr: "Training Program — Bolsa de Comercio de Rosario (BCR)",
         cap_bcr_desc: "Completion of all three program stages covering capital markets, derivatives, hedging strategies, grain and livestock commercialization dynamics, quantitative finance, and structured finance / securitization.",
         cap_conae: "Business Creation Workshop in Space Economies — CONAE",
-        cap_conae_desc: "Workshop connecting the scientific and technological foundations of the space environment, space system architecture and components, Argentina's space sector history, and the New Space paradigm with viable venture design. Covers space policy and law, market exploration, customer segmentation, Business Model Canvas, MVP scoping, pricing strategy, and cash-flow projections.",
+        cap_conae_desc: "Workshop connecting the scientific and technological foundations of the space environment, space system architecture and components, Argentina's space sector history, and the New Space paradigm with viable venture design.",
         cap_rosental: "Capital Markets Training Program — Rosental Inversiones & BCR",
         cap_rosental_desc: "Comprehensive training across primary and secondary markets, derivatives trading, SME financing, fixed-income and equity analysis, mutual funds, trusts, and exchange back-office workflows.",
         cap_grains: "Grain Marketing — Bolsa de Comercio de Rosario",
@@ -937,15 +1120,17 @@
         lang_de: "German B1 — Goethe-Institut Rosario",
         lang_de_desc: "German language training at B1 level within Goethe-Institut Rosario, supporting reading comprehension, structured writing, and academic or professional exchange.",
         lang_en: "English B2 — Cambridge Assessment English (ECCE) · Aricana",
-        lang_en_desc: "International B2 certification via Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment), supported by coursework at Aricana, with fluency for technical literature, economic reports, and documentation.",
+        lang_en_desc: "International B2 certification via Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment), supported by coursework at Aricana.",
         sec_projects: "Projects & Theses",
-        proj_tronador: "Highly competitive local and international hackathon alongside engineers and graduates from multiple fields; interactive simulator built on open data.",
+        proj_tronador: "Highly competitive local and international hackathon; interactive simulator, full write-up, La Capital and Telefe Rosario coverage.",
         proj_thesis_title: "Undergraduate & Master's Theses",
         badge_repo: "Repository",
-        proj_thesis_desc: "Dedicated space for executive summaries, econometric methodology, PDFs, and reproducible R scripts.",
-        proj_eda_title: "Data Exploration in R",
+        proj_thesis_desc: "Dedicated space for executive summaries, econometric methodology, PDFs, and reproducible scripts in Python.",
+        proj_eda_title: "Data Exploration",
         badge_cont: "Ongoing",
-        proj_eda_desc: "Exploratory analysis of public series, financial markets, derivatives, and agribusiness value chains.",
+        proj_eda_desc: "Exploratory analysis of public series, financial markets, derivatives, and agribusiness value chains with a Python focus.",
+        open_tab: "Open internal tab →",
+        btn_back: "← Back to portfolio",
         sec_contact: "Contact",
         lbl_email: "Email",
         lbl_phone: "Phone",
@@ -970,6 +1155,51 @@
     btnEs.addEventListener("click", () => setLanguage("es"));
     btnEn.addEventListener("click", () => setLanguage("en"));
 
+    const portfolioView = document.getElementById("portfolioView");
+    const projectWorkspace = document.getElementById("projectWorkspace");
+    const tabButtons = document.querySelectorAll(".project-tab-btn");
+    const articles = document.querySelectorAll(".project-article");
+
+    function openProjectTab(tabKey) {
+      portfolioView.classList.add("hidden-view");
+      projectWorkspace.classList.add("active");
+      tabButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabKey));
+      articles.forEach((art) => art.classList.toggle("active", art.id === `tab-${tabKey}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeProjectTab(targetSectionId) {
+      projectWorkspace.classList.remove("active");
+      portfolioView.classList.remove("hidden-view");
+      if (targetSectionId) {
+        const el = document.getElementById(targetSectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    document.querySelectorAll("[data-open-tab]").forEach((card) => {
+      card.addEventListener("click", () => openProjectTab(card.dataset.openTab));
+    });
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => openProjectTab(btn.dataset.tab));
+    });
+
+    document.getElementById("btnBackPortfolio").addEventListener("click", () => closeProjectTab("proyectos"));
+    document.getElementById("brandHome").addEventListener("click", (e) => {
+      e.preventDefault();
+      closeProjectTab("sobre-mi");
+    });
+
+    document.querySelectorAll("[data-nav-section]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (projectWorkspace.classList.contains("active")) {
+          e.preventDefault();
+          closeProjectTab(link.dataset.navSection);
+        }
+      });
+    });
+
     const scrollProgress = document.getElementById("scrollProgress");
     const spotlight = document.getElementById("spotlight");
     let pointer = { x: -9999, y: -9999 };
@@ -985,27 +1215,6 @@
       pointer.y = e.clientY;
       spotlight.style.left = e.clientX + "px";
       spotlight.style.top = e.clientY + "px";
-    });
-
-    const tiltPhoto = document.getElementById("tiltPhoto");
-    if (tiltPhoto) {
-      tiltPhoto.addEventListener("pointermove", (e) => {
-        const r = tiltPhoto.getBoundingClientRect();
-        const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
-        const ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
-        tiltPhoto.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      });
-      tiltPhoto.addEventListener("pointerleave", () => {
-        tiltPhoto.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
-      });
-    }
-
-    document.querySelectorAll(".card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        card.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
     });
 
     const observer = new IntersectionObserver((entries) => {
@@ -1043,12 +1252,6 @@
         a.y += a.vy;
         if (a.x < 0 || a.x > width) a.vx *= -1;
         if (a.y < 0 || a.y > height) a.vy *= -1;
-
-        const md = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (md < 130 && md > 0) {
-          a.x += ((a.x - pointer.x) / md) * 0.6;
-          a.y += ((a.y - pointer.y) / md) * 0.6;
-        }
 
         ctx.fillStyle = "rgba(15, 41, 82, 0.36)";
         ctx.beginPath();
