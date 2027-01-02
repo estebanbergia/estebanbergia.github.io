@@ -536,6 +536,95 @@
       max-width: 92ch;
     }
 
+    /* Visor de PDFs en Investigaciones */
+    .pdf-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pdf-item-btn {
+      text-align: left;
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      border-left: 4px solid var(--azul-marino);
+      border-radius: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .pdf-item-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--azul-acento);
+      background: #eff6ff;
+    }
+
+    .pdf-item-btn.active {
+      border-color: var(--azul-acento);
+      border-left-color: var(--azul-acento);
+      background: #eff6ff;
+      box-shadow: 0 10px 22px -16px rgba(37, 99, 235, 0.45);
+    }
+
+    .pdf-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--azul-acento);
+    }
+
+    .pdf-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--azul-marino);
+      line-height: 1.35;
+    }
+
+    .pdf-viewer-shell {
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--crema);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .pdf-current-title {
+      font-weight: 700;
+      color: var(--azul-marino);
+      font-size: 0.96rem;
+    }
+
+    .pdf-toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 760px;
+      border: 0;
+      background: #334155;
+      display: block;
+    }
+
     .info-kicker {
       font-size: 0.78rem;
       font-weight: 800;
@@ -759,7 +848,7 @@
       align-items: center;
     }
 
-    .resource-links a:not(.btn-simulator-cta) {
+    .resource-links a {
       text-decoration: none;
       background: var(--azul-marino);
       color: var(--blanco);
@@ -770,7 +859,7 @@
       transition: background 0.2s ease;
     }
 
-    .resource-links a:not(.btn-simulator-cta):hover { background: var(--azul-acento); }
+    .resource-links a:hover { background: var(--azul-acento); }
 
     .lightbox-overlay {
       position: fixed;
@@ -905,8 +994,9 @@
     }
 
     @media (max-width: 900px) {
-      .info-layout { grid-template-columns: 1fr; }
+      .info-layout, .pdf-list { grid-template-columns: 1fr; }
       .media-grid--3 { grid-template-columns: 1fr; }
+      .pdf-frame { height: 520px; }
     }
 
     @media (max-width: 720px) {
@@ -1215,11 +1305,47 @@
           Maestría en Minería de Datos (UTN), junto con la exploración continua de datos en Python sobre series
           macroeconómicas, mercados financieros, derivados y cadenas agroindustriales.
         </p>
-        <p>
-          El repositorio está estructurado para alojar resúmenes ejecutivos, especificaciones econométricas,
-          archivos PDF, auditorías de calidad de datos y scripts reproducibles en Python (con apoyo complementario en
-          R cuando el problema lo requiera).
-        </p>
+
+        <div class="pdf-list" role="tablist" aria-label="Documentos PDF disponibles">
+          <button
+            type="button"
+            class="pdf-item-btn active"
+            data-pdf-file="BERGIA - ESTRUCTURA Y DESEMPEÑO DE LA INDUSTRIA AUTOMOTRIZ ARGENTINA A LO LARGO DEL SIGLO XXI.pdf"
+            data-pdf-title="Tesis de Licenciatura — Estructura y desempeño de la industria automotriz argentina a lo largo del siglo XXI"
+          >
+            <span class="pdf-tag">Tesis de Licenciatura · PDF 1</span>
+            <span class="pdf-title">BERGIA - ESTRUCTURA Y DESEMPEÑO DE LA INDUSTRIA AUTOMOTRIZ ARGENTINA A LO LARGO DEL SIGLO XXI.pdf</span>
+          </button>
+
+          <button
+            type="button"
+            class="pdf-item-btn"
+            data-pdf-file="Desarrollo de la Industria metalmecánica de Las Parejas, Santa Fe - Bergia, Frattini, Goncevatt.pdf"
+            data-pdf-title="Desarrollo de la Industria metalmecánica de Las Parejas, Santa Fe — Bergia, Frattini, Goncevatt"
+          >
+            <span class="pdf-tag">Investigación aplicada · PDF 2</span>
+            <span class="pdf-title">Desarrollo de la Industria metalmecánica de Las Parejas, Santa Fe - Bergia, Frattini, Goncevatt.pdf</span>
+          </button>
+        </div>
+
+        <div class="pdf-viewer-shell">
+          <div class="pdf-viewer-toolbar">
+            <span class="pdf-current-title" id="pdfCurrentTitle">
+              Tesis de Licenciatura — Estructura y desempeño de la industria automotriz argentina a lo largo del siglo XXI
+            </span>
+            <div class="pdf-toolbar-actions">
+              <a id="pdfOpenTab" href="BERGIA%20-%20ESTRUCTURA%20Y%20DESEMPE%C3%91O%20DE%20LA%20INDUSTRIA%20AUTOMOTRIZ%20ARGENTINA%20A%20LO%20LARGO%20DEL%20SIGLO%20XXI.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary-link">Abrir en pestaña nueva ↗</a>
+              <a id="pdfDownload" href="BERGIA%20-%20ESTRUCTURA%20Y%20DESEMPE%C3%91O%20DE%20LA%20INDUSTRIA%20AUTOMOTRIZ%20ARGENTINA%20A%20LO%20LARGO%20DEL%20SIGLO%20XXI.pdf" download class="btn-contact">Descargar PDF</a>
+            </div>
+          </div>
+          <iframe
+            id="pdfFrame"
+            class="pdf-frame"
+            data-src="BERGIA%20-%20ESTRUCTURA%20Y%20DESEMPE%C3%91O%20DE%20LA%20INDUSTRIA%20AUTOMOTRIZ%20ARGENTINA%20A%20LO%20LARGO%20DEL%20SIGLO%20XXI.pdf#view=FitH"
+            src=""
+            title="Visor de PDF de investigaciones"
+          ></iframe>
+        </div>
       </article>
 
       <!-- PESTAÑA 2: NASA SPACE APPS (ENFOQUE INFORMATIVO Y PERSONAL) -->
@@ -1236,20 +1362,6 @@
           <span>Equipo: <strong>Tronador</strong></span>
           <span>·</span>
           <span>Sede local: <strong>UCEL, Rosario</strong></span>
-        </div>
-
-        <div class="info-highlight">
-          <div>
-            <div class="info-highlight-label">Acceso interactivo</div>
-            <div class="info-highlight-title">Probar el Simulador ARCADIA en el navegador</div>
-            <p>
-              Cobertura escrita en <em>La Capital</em> (14 de diciembre de 2026) y entorno interactivo desarrollado por el equipo.
-            </p>
-          </div>
-          <div class="info-actions">
-            <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer" class="btn-simulator-cta">Probar Simulador ARCADIA ↗</a>
-            <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer" class="btn-secondary-link">Nota en La Capital</a>
-          </div>
         </div>
 
         <figure class="team-photo-card" data-lightbox-src="Tronador.jpeg?v=20270101" data-lightbox-caption="Integrantes del equipo Tronador en el marco del NASA Space Apps Challenge 2026 (Rosario). Nombres, de izquierda a derecha: Gabriel Porta, Máximo Liberati, Juan Cruz Espaziano, Nicolás Di Santo, Octavio Bentivegna y Esteban Bergia">
@@ -1280,16 +1392,15 @@
             </p>
 
             <div class="resource-links">
-              <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer" class="btn-simulator-cta">Simulador ARCADIA ↗</a>
               <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">Nota en La Capital</a>
               <a href="https://www.spaceappschallenge.org/2026/find-a-team/tronador1/?tab=details" target="_blank" rel="noopener noreferrer">Ficha oficial NASA Space Apps</a>
             </div>
           </div>
 
-          <aside class="info-sidebar">
+          <aside class="info-sidebar" style="display:flex;flex-direction:column;gap:18px;">
             <div class="video-card-compact">
               <div class="video-card-header">
-                <span>Telefe Rosario</span>
+                <span>Telefe Rosario | Nota a Tronador</span>
                 <a href="http://www.youtube.com/watch?v=_ZKO_Sm93KE" target="_blank" rel="noopener noreferrer">YouTube</a>
               </div>
               <div class="video-embed video-embed--compact">
@@ -1301,6 +1412,20 @@
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen>
                 </iframe>
+              </div>
+            </div>
+
+            <div class="info-highlight">
+              <div>
+                <div class="info-highlight-label">Acceso interactivo</div>
+                <div class="info-highlight-title">Probar el Simulador ARCADIA en el navegador</div>
+                <p>
+                  Cobertura escrita en <em>La Capital</em> (14 de diciembre de 2026) y entorno interactivo desarrollado por el equipo.
+                </p>
+              </div>
+              <div class="info-actions">
+                <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer" class="btn-simulator-cta">Probar Simulador ARCADIA ↗</a>
+                <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer" class="btn-secondary-link">Nota en La Capital</a>
               </div>
             </div>
           </aside>
@@ -1463,6 +1588,34 @@
     const articles = document.querySelectorAll(".project-article");
     const nasaVideoFrame = document.getElementById("nasaVideoFrame");
 
+    /* Visor de PDFs en Investigaciones */
+    const pdfButtons = Array.from(document.querySelectorAll(".pdf-item-btn"));
+    const pdfFrame = document.getElementById("pdfFrame");
+    const pdfCurrentTitle = document.getElementById("pdfCurrentTitle");
+    const pdfOpenTab = document.getElementById("pdfOpenTab");
+    const pdfDownload = document.getElementById("pdfDownload");
+
+    function selectPdf(btn) {
+      const file = btn.dataset.pdfFile;
+      const title = btn.dataset.pdfTitle;
+      const encoded = encodeURI(file);
+
+      pdfButtons.forEach((b) => b.classList.toggle("active", b === btn));
+      pdfCurrentTitle.textContent = title;
+      pdfOpenTab.href = encoded;
+      pdfDownload.href = encoded;
+      pdfDownload.download = file;
+      pdfFrame.dataset.src = `${encoded}#view=FitH`;
+
+      if (document.getElementById("tab-investigaciones").classList.contains("active")) {
+        pdfFrame.src = pdfFrame.dataset.src;
+      }
+    }
+
+    pdfButtons.forEach((btn) => {
+      btn.addEventListener("click", () => selectPdf(btn));
+    });
+
     function stopYoutubeVideo() {
       if (nasaVideoFrame) {
         nasaVideoFrame.src = "";
@@ -1482,8 +1635,12 @@
 
       if (tabKey === "nasa" && nasaVideoFrame) {
         nasaVideoFrame.src = nasaVideoFrame.dataset.src;
+        if (pdfFrame) pdfFrame.src = "";
       } else {
         stopYoutubeVideo();
+        if (tabKey === "investigaciones" && pdfFrame && !pdfFrame.src) {
+          pdfFrame.src = pdfFrame.dataset.src;
+        }
       }
 
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1491,6 +1648,7 @@
 
     function closeProjectTab(targetSectionId) {
       stopYoutubeVideo();
+      if (pdfFrame) pdfFrame.src = "";
       projectWorkspace.classList.remove("active");
       projectWorkspace.hidden = true;
 
