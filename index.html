@@ -653,15 +653,14 @@
 
     .info-highlight {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
       background: linear-gradient(135deg, #f7f3ea 0%, #eff6ff 100%);
       border: 1px solid rgba(15, 41, 82, 0.22);
       border-left: 5px solid var(--azul-acento);
       border-radius: 16px;
-      padding: 20px 24px;
+      padding: 18px 20px;
     }
 
     .info-highlight-label {
@@ -670,15 +669,6 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--azul-acento);
-      margin-bottom: 4px;
-    }
-
-    .info-highlight-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--azul-marino);
-      margin-bottom: 6px;
     }
 
     .info-actions {
@@ -1300,11 +1290,6 @@
           <span class="ledger-period">UNR · UTN</span>
         </div>
         <h1 data-i18n="card_inv_title">Investigaciones</h1>
-        <p>
-          Apartado unificado que reúne las investigaciones realizadas durante la Licenciatura en Economía (UNR) y la
-          Maestría en Minería de Datos (UTN), junto con la exploración continua de datos en Python sobre series
-          macroeconómicas, mercados financieros, derivados y cadenas agroindustriales.
-        </p>
 
         <div class="pdf-list" role="tablist" aria-label="Documentos PDF disponibles">
           <button
@@ -1342,7 +1327,6 @@
             id="pdfFrame"
             class="pdf-frame"
             data-src="BERGIA%20-%20ESTRUCTURA%20Y%20DESEMPE%C3%91O%20DE%20LA%20INDUSTRIA%20AUTOMOTRIZ%20ARGENTINA%20A%20LO%20LARGO%20DEL%20SIGLO%20XXI.pdf#view=FitH"
-            src=""
             title="Visor de PDF de investigaciones"
           ></iframe>
         </div>
@@ -1407,7 +1391,6 @@
                 <iframe
                   id="nasaVideoFrame"
                   data-src="https://www.youtube.com/embed/_ZKO_Sm93KE?enablejsapi=1"
-                  src=""
                   title="Talento local rumbo a la NASA | TELEFE ROSARIO"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen>
@@ -1416,16 +1399,9 @@
             </div>
 
             <div class="info-highlight">
-              <div>
-                <div class="info-highlight-label">Acceso interactivo</div>
-                <div class="info-highlight-title">Probar el Simulador ARCADIA en el navegador</div>
-                <p>
-                  Cobertura escrita en <em>La Capital</em> (14 de diciembre de 2026) y entorno interactivo desarrollado por el equipo.
-                </p>
-              </div>
+              <div class="info-highlight-label">Acceso interactivo</div>
               <div class="info-actions">
-                <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer" class="btn-simulator-cta">Probar Simulador ARCADIA ↗</a>
-                <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer" class="btn-secondary-link">Nota en La Capital</a>
+                <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer" class="btn-simulator-cta">Probar simulador ARCADIA</a>
               </div>
             </div>
           </aside>
@@ -1608,7 +1584,7 @@
       pdfFrame.dataset.src = `${encoded}#view=FitH`;
 
       if (document.getElementById("tab-investigaciones").classList.contains("active")) {
-        pdfFrame.src = pdfFrame.dataset.src;
+        pdfFrame.setAttribute("src", pdfFrame.dataset.src);
       }
     }
 
@@ -1618,7 +1594,7 @@
 
     function stopYoutubeVideo() {
       if (nasaVideoFrame) {
-        nasaVideoFrame.src = "";
+        nasaVideoFrame.removeAttribute("src");
       }
     }
 
@@ -1634,12 +1610,17 @@
       articles.forEach((art) => art.classList.toggle("active", art.id === `tab-${tabKey}`));
 
       if (tabKey === "nasa" && nasaVideoFrame) {
-        nasaVideoFrame.src = nasaVideoFrame.dataset.src;
-        if (pdfFrame) pdfFrame.src = "";
+        nasaVideoFrame.setAttribute("src", nasaVideoFrame.dataset.src);
+        if (pdfFrame) pdfFrame.removeAttribute("src");
       } else {
         stopYoutubeVideo();
-        if (tabKey === "investigaciones" && pdfFrame && !pdfFrame.src) {
-          pdfFrame.src = pdfFrame.dataset.src;
+        if (tabKey === "investigaciones" && pdfFrame) {
+          const activeBtn = pdfButtons.find((b) => b.classList.contains("active")) || pdfButtons[0];
+          if (activeBtn) {
+            selectPdf(activeBtn);
+          } else {
+            pdfFrame.setAttribute("src", pdfFrame.dataset.src);
+          }
         }
       }
 
@@ -1648,7 +1629,7 @@
 
     function closeProjectTab(targetSectionId) {
       stopYoutubeVideo();
-      if (pdfFrame) pdfFrame.src = "";
+      if (pdfFrame) pdfFrame.removeAttribute("src");
       projectWorkspace.classList.remove("active");
       projectWorkspace.hidden = true;
 
@@ -1720,7 +1701,7 @@
 
     function closeLightbox() {
       lightboxOverlay.classList.remove("active");
-      lightboxImg.src = "";
+      lightboxImg.removeAttribute("src");
       activeGalleryIndex = -1;
     }
 
