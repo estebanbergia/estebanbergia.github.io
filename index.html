@@ -530,13 +530,170 @@
       max-width: 92ch;
     }
 
+    .press-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--azul-acento);
+    }
+
+    .press-deck {
+      font-size: 1.14rem !important;
+      line-height: 1.65 !important;
+      color: var(--texto) !important;
+      font-weight: 500;
+      border-left: 3px solid var(--azul-marino);
+      padding-left: 16px;
+    }
+
+    .press-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .press-callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #f7f3ea 0%, #eef4ff 100%);
+      border: 1px solid rgba(15, 41, 82, 0.22);
+      border-left: 5px solid var(--azul-barra);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+
+    .press-callout-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--azul-acento);
+      margin-bottom: 4px;
+    }
+
+    .press-callout-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+      margin-bottom: 6px;
+    }
+
+    .press-callout-quote {
+      font-size: 0.94rem !important;
+      font-style: italic;
+      max-width: 72ch;
+    }
+
+    .press-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-link,
+    .btn-secondary-link {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-primary-link {
+      background: var(--azul-barra);
+      color: var(--blanco);
+    }
+
+    .btn-secondary-link {
+      background: var(--blanco);
+      color: var(--azul-marino);
+      border: 1px solid var(--borde);
+    }
+
+    .team-photo-card {
+      margin: 0;
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--crema);
+      box-shadow: 0 12px 28px -20px rgba(15, 41, 82, 0.25);
+    }
+
+    .team-photo-card img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .team-photo-caption {
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      color: var(--azul-marino);
+      border-top: 1px solid var(--borde);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .press-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.78fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .press-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .video-card-compact {
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+    }
+
+    .video-card-header a {
+      color: var(--azul-acento);
+      text-decoration: none;
+    }
+
     .media-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
+    .media-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .media-slot {
+      margin: 0;
       border: 1px dashed rgba(15, 41, 82, 0.28);
       border-radius: 16px;
       overflow: hidden;
@@ -565,10 +722,14 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--borde);
       background: #0f172a;
+    }
+
+    .video-embed--compact {
+      max-height: 210px;
     }
 
     .video-embed iframe {
@@ -576,6 +737,11 @@
       height: 100%;
       border: 0;
       display: block;
+    }
+
+    .video-card-caption {
+      font-size: 0.84rem !important;
+      line-height: 1.45 !important;
     }
 
     .resource-links {
@@ -644,6 +810,11 @@
     @media (max-width: 1024px) {
       .hero-editorial { grid-template-columns: 1fr; }
       .hero-photo-card { max-width: 380px; margin: 0 auto; }
+    }
+
+    @media (max-width: 900px) {
+      .press-layout { grid-template-columns: 1fr; }
+      .media-grid--3 { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
@@ -940,7 +1111,7 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 1: INVESTIGACIONES (UNIFICA TESIS Y EXPLORACIÓN DE DATOS) -->
+      <!-- PESTAÑA 1: INVESTIGACIONES -->
       <article class="project-article" id="tab-investigaciones">
         <div class="card-top">
           <span class="badge" data-i18n="badge_inv">Python · Exploración de Datos</span>
@@ -959,50 +1130,110 @@
         </p>
       </article>
 
-      <!-- PESTAÑA 2: NASA SPACE APPS -->
-      <article class="project-article" id="tab-nasa">
-        <div class="card-top">
-          <span class="badge">NASA Space Apps Challenge · 2026</span>
-          <span class="ledger-period">Rosario, Santa Fe</span>
-        </div>
-        <h1 data-i18n="card_nasa_title">Hackatón NASA Space Apps</h1>
-        <p>
-          Participando dentro del equipo Tronador, se compitió a nivel local e internacional ante la creación de un
-          simulador de hábitat de supervivencia en Marte. La instancia local —desarrollada en UCEL— reunió a equipos
-          interdisciplinarios de estudiantes, ingenieros y graduados de Rosario, con dos proyectos nominados a nivel
-          global entre más de 500 ciudades participantes.
-        </p>
-        <p>
-          El trabajo combinó diseño de escenarios, visualización interactiva basada en datos abiertos y validación del
-          concepto operativo, complementado por la cobertura periodística de <em>La Capital</em> y <em>Telefe Rosario</em>.
+      <!-- PESTAÑA 2: NASA SPACE APPS (FORMATO CRÓNICA DE DIARIO) -->
+      <article class="project-article press-note" id="tab-nasa">
+        <div class="press-kicker">ROSARIO · CIENCIA Y TECNOLOGÍA · NASA SPACE APPS 2026</div>
+        <h1>De Rosario a la órbita marciana: cómo el equipo Tronador llevó el simulador ARCADIA al radar global</h1>
+        <p class="press-deck">
+          Tras destacarse en la edición local del desafío internacional de la NASA, la propuesta vinculada a la
+          exploración de Marte combinó datos abiertos, simulación interactiva y divulgación en un certamen que
+          reunió a más de 500 ciudades en todo el mundo.
         </p>
 
-        <div class="media-grid">
-          <div class="media-slot">
-            <img src="tronador-1.jpg?v=20270101" alt="Registro visual del equipo y simulador Tronador" onerror="this.style.display='none'" />
-            <div class="media-caption">Registro del equipo / Simulador Tronador (subir <code>tronador-1.jpg</code> al repo)</div>
+        <div class="press-meta">
+          <span>Equipo <strong>Tronador</strong></span>
+          <span>·</span>
+          <span>Cobertura: <strong>La Capital</strong> (14 de diciembre de 2026) y <strong>Telefe Rosario</strong></span>
+        </div>
+
+        <div class="press-callout">
+          <div>
+            <div class="press-callout-label">Crónica destacada — Diario La Capital</div>
+            <div class="press-callout-title">Dos equipos de estudiantes de Rosario compiten para conocer la base de la NASA en Cabo Cañaveral</div>
+            <p class="press-callout-quote">
+              “Uno aprende un montón, no sólo haciendo, sino también escuchando al resto de los equipos que participaron.
+              No son temas que se tratan en el día a día.” — Esteban Bergia, en declaraciones recogidas por Gonzalo Santamaría.
+            </p>
           </div>
-          <div class="media-slot">
-            <img src="tronador-2.jpg?v=20270101" alt="Presentación y prototipo en NASA Space Apps Rosario" onerror="this.style.display='none'" />
-            <div class="media-caption">Jornada de hackatón y prototipo (subir <code>tronador-2.jpg</code> al repo)</div>
+          <div class="press-actions">
+            <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer" class="btn-primary-link">Leer nota en La Capital</a>
+            <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer" class="btn-secondary-link">Simulador ARCADIA</a>
           </div>
         </div>
 
-        <div class="video-embed">
-          <iframe
-            id="nasaVideoFrame"
-            data-src="https://www.youtube.com/embed/_ZKO_Sm93KE?enablejsapi=1"
-            src=""
-            title="Talento local rumbo a la NASA | TELEFE ROSARIO"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+        <figure class="team-photo-card">
+          <img src="Tronador.jpeg?v=20270101" alt="Integrantes del equipo Tronador — NASA Space Apps Challenge 2026" onerror="this.style.display='none'" />
+          <figcaption class="team-photo-caption">
+            Integrantes del equipo <strong>Tronador</strong> en el marco del NASA Space Apps Challenge 2026 (Rosario).
+          </figcaption>
+        </figure>
+
+        <div class="press-layout">
+          <div class="press-body">
+            <p>
+              La undécima edición del <strong>NASA Space Apps Challenge</strong> volvió a situar a Rosario en el mapa
+              de la innovación aplicada. En las jornadas desarrolladas en UCEL, equipos interdisciplinarios de
+              estudiantes, profesionales y graduados trabajaron contrarreloj sobre problemáticas de ingeniería,
+              salud en vuelo y exploración planetaria. Entre las propuestas destacadas, <strong>Tronador</strong> y
+              <em>The Foxhole Court</em> avanzaron a la instancia de evaluación internacional rumbo a la definición
+              de finalistas globales.
+            </p>
+            <p>
+              El eje técnico del proyecto se materializó en el <strong>Simulador ARCADIA</strong> (<em>Junior Astronaut
+              Mission Trainer</em>), una aplicación web interactiva concebida para acercar la planificación de misiones
+              y la supervivencia en Marte mediante escenarios guiados, cartografía de <em>Arcadia Planitia</em> apoyada
+              en referencias de <em>NASA Mars Trek</em> y la representación operativa de la <em>Tronador Base</em>.
+            </p>
+            <p>
+              Más allá del prototipo, el valor del certamen radicó en el cruce disciplinario —economía, análisis de
+              datos, desarrollo y diseño— y en la capacidad de traducir datos abiertos en una experiencia comprensible
+              tanto para evaluadores técnicos como para el público general. La ficha oficial del equipo en el portal
+              del hackathon documenta el encuadre del desafío y los integrantes del proyecto.
+            </p>
+
+            <div class="resource-links">
+              <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer">Simulador ARCADIA</a>
+              <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">Nota en La Capital</a>
+              <a href="https://www.spaceappschallenge.org/2026/find-a-team/tronador1/?tab=details" target="_blank" rel="noopener noreferrer">Ficha oficial NASA Space Apps</a>
+            </div>
+          </div>
+
+          <aside class="press-sidebar">
+            <div class="video-card-compact">
+              <div class="video-card-header">
+                <span>Telefe Rosario · Nota TV</span>
+                <a href="http://www.youtube.com/watch?v=_ZKO_Sm93KE" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+              <div class="video-embed video-embed--compact">
+                <iframe
+                  id="nasaVideoFrame"
+                  data-src="https://www.youtube.com/embed/_ZKO_Sm93KE?enablejsapi=1"
+                  src=""
+                  title="Talento local rumbo a la NASA | TELEFE ROSARIO"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p class="video-card-caption">
+                Informe audiovisual sobre los equipos nominados de Rosario y el impacto del hackathon.
+              </p>
+            </div>
+          </aside>
         </div>
 
-        <div class="resource-links">
-          <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer">Abrir demo interactiva</a>
-          <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">Nota en La Capital</a>
-          <a href="http://www.youtube.com/watch?v=_ZKO_Sm93KE" target="_blank" rel="noopener noreferrer">Ver en YouTube (Telefe Rosario)</a>
+        <div class="media-grid media-grid--3">
+          <figure class="media-slot">
+            <img src="arcadia1.png?v=20270101" alt="Captura 1 del Simulador ARCADIA — Equipo Tronador" onerror="this.style.display='none'" />
+            <figcaption class="media-caption">ARCADIA — Vista 1 (<code>arcadia1.png</code>)</figcaption>
+          </figure>
+          <figure class="media-slot">
+            <img src="arcadia2.png?v=20270101" alt="Captura 2 del Simulador ARCADIA — Escenarios de misión" onerror="this.style.display='none'" />
+            <figcaption class="media-caption">ARCADIA — Vista 2 (<code>arcadia2.png</code>)</figcaption>
+          </figure>
+          <figure class="media-slot">
+            <img src="arcadia3.png?v=20270101" alt="Captura 3 del Simulador ARCADIA — Tronador Base" onerror="this.style.display='none'" />
+            <figcaption class="media-caption">ARCADIA — Vista 3 (<code>arcadia3.png</code>)</figcaption>
+          </figure>
         </div>
       </article>
     </div>
