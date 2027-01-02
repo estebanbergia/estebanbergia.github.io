@@ -518,6 +518,1583 @@
     .project-article h1 {
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 3vw, 2.55rem);
+      color: var(--azul-marino);
+    }
+
+    .project-article p {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: var(--texto-suave);
+      max-width: 92ch;
+    }
+
+    .info-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--azul-acento);
+    }
+
+    .info-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .info-highlight {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #f7f3ea 0%, #eff6ff 100%);
+      border: 1px solid rgba(15, 41, 82, 0.22);
+      border-left: 5px solid var(--azul-acento);
+      border-radius: 16px;
+      padding: 20px 24px;
+    }
+
+    .info-highlight-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--azul-acento);
+      margin-bottom: 4px;
+    }
+
+    .info-highlight-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+      margin-bottom: 6px;
+    }
+
+    .info-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-simulator-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--azul-acento) 0%, #1d4ed8 100%);
+      color: var(--blanco);
+      box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-simulator-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 30px -8px rgba(37, 99, 235, 0.65);
+    }
+
+    .btn-secondary-link {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--blanco);
+      color: var(--azul-marino);
+      border: 1px solid var(--borde);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary-link:hover {
+      border-color: var(--azul-acento);
+      color: var(--azul-acento);
+    }
+
+    .team-photo-card {
+      margin: 0;
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--crema);
+      box-shadow: 0 12px 28px -20px rgba(15, 41, 82, 0.25);
+      cursor: zoom-in;
+    }
+
+    .team-photo-card img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .team-photo-caption {
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--azul-marino);
+      border-top: 1px solid var(--borde);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .info-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.78fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .info-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .video-card-compact {
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .video-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+    }
+
+    .video-card-header a {
+      color: var(--azul-acento);
+      text-decoration: none;
+    }
+
+    .media-grid--3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .media-thumb {
+      margin: 0;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--crema);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .media-thumb:hover {
+      transform: translateY(-3px);
+      border-color: var(--azul-acento);
+      box-shadow: 0 14px 28px -16px rgba(15, 41, 82, 0.35);
+    }
+
+    .media-thumb img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      background: #0f172a;
+    }
+
+    .video-embed--compact {
+      max-height: 210px;
+    }
+
+    .video-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .resource-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .resource-links a:not(.btn-simulator-cta) {
+      text-decoration: none;
+      background: var(--azul-marino);
+      color: var(--blanco);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .resource-links a:not(.btn-simulator-cta):hover { background: var(--azul-acento); }
+
+    /* Visor modal para ampliar imágenes */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-overlay.active { display: flex; }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: min(1100px, 95vw);
+      max-height: 90vh;
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox-dialog img {
+      max-width: 100%;
+      max-height: calc(90vh - 96px);
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--azul-marino);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      border: 0;
+      background: var(--azul-marino);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-tile {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 22px 26px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px -20px rgba(15, 41, 82, 0.28);
+    }
+
+    .contact-label {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+      font-weight: 500;
+    }
+
+    .contact-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+      word-break: break-word;
+    }
+
+    .contact-value a {
+      color: var(--azul-marino);
+      text-decoration: none;
+    }
+
+    .contact-value a:hover {
+      color: var(--azul-acento);
+      text-decoration: underline;
+    }
+
+    .hidden-view { display: none !important; }
+
+    @media (max-width: 1024px) {
+      .hero-editorial { grid-template-columns: 1fr; }
+      .hero-photo-card { max-width: 380px; margin: 0 auto; }
+    }
+
+    @media (max-width: 900px) {
+      .info-layout { grid-template-columns: 1fr; }
+      .media-grid--3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .hero-name { white-space: normal; }
+      .ledger-desc { margin-left: 0; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas class="fx-canvas" id="dataGridCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-spotlight" id="spotlight" aria-hidden="true"></div>
+
+  <div class="top-stripe">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a href="#sobre-mi" class="brand" id="brandHome">Esteban Mario Bergia</a>
+
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#sobre-mi" data-nav-section="sobre-mi" data-i18n="nav_about">Sobre mí</a>
+          <a href="#experiencia" data-nav-section="experiencia" data-i18n="nav_exp">Experiencia</a>
+          <a href="#formacion" data-nav-section="formacion" data-i18n="nav_edu">Formación</a>
+          <a href="#proyectos" data-nav-section="proyectos" data-i18n="nav_projects">Proyectos</a>
+        </div>
+
+        <div class="nav-actions">
+          <div class="lang-toggle" role="group" aria-label="Selector de idioma">
+            <button type="button" class="lang-btn" id="btn-en" data-lang="en">EN</button>
+            <button type="button" class="lang-btn active" id="btn-es" data-lang="es">ES</button>
+          </div>
+          <a href="#contacto" data-nav-section="contacto" class="btn-contact" data-i18n="btn_contact">Contactar</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <div class="page-shell">
+    <!-- VISTA PRINCIPAL DEL PORTAFOLIO -->
+    <div id="portfolioView" style="display:flex;flex-direction:column;gap:clamp(36px, 5vw, 60px);">
+      <section id="sobre-mi" class="hero-editorial">
+        <div>
+          <div class="eyebrow" data-i18n="hero_eyebrow">ECONOMÍA · MERCADOS · PYTHON Y DATOS</div>
+          <h1 class="hero-name">Esteban Mario Bergia</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil
+            en Creva y formación principal en Python para análisis estadístico, exploración de datos, mercados de
+            capitales y flujos reproducibles (con apoyo complementario en R).
+          </p>
+          <p class="hero-location" data-i18n="hero_location">Rosario, Santa Fe, Argentina · Python · Mercados · Minería de Datos</p>
+        </div>
+
+        <div class="hero-photo-card" id="tiltPhoto">
+          <img src="WhatsApp%20Image%202026-12-12%20at%2011.29.47.jpeg?v=20270101" alt="Esteban Mario Bergia" />
+        </div>
+      </section>
+
+      <section id="experiencia" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_exp">Experiencia</span></h2>
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo org-logo--dark">
+                  <img src="Creva.png?v=20270101" alt="Logo Creva" />
+                </span>
+                <span class="ledger-title" data-i18n="exp_role">Operador Bursátil — Creva</span>
+              </div>
+              <span class="ledger-period" data-i18n="exp_date">Ene. 2026 – Actualidad</span>
+            </div>
+            <p class="ledger-desc" data-i18n="exp_desc">
+              Ejecución, seguimiento y control operativo en mercados financieros; análisis continuo de cotizaciones,
+              profundidad de mercado, liquidez intradiaria y gestión disciplinada de órdenes bajo criterios estrictos
+              de administración del riesgo, trazabilidad de operaciones y coordinación con mesas y áreas de soporte.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="formacion" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_edu">Formación Académica</span></h2>
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="UTN_logo.jpg?v=20270101" alt="Logo UTN" /></span>
+                <span class="ledger-title" data-i18n="edu_master">Maestría en Minería de Datos — UTN</span>
+              </div>
+              <span class="ledger-period" data-i18n="edu_master_date">2026 – Actualidad</span>
+            </div>
+            <p class="ledger-desc" data-i18n="edu_master_desc">
+              Formación de posgrado en la Universidad Tecnológica Nacional orientada a la exploración avanzada de datos,
+              preprocesamiento de grandes volúmenes de información, aprendizaje estadístico, validación de modelos y
+              programación analítica en Python (con apoyo complementario en R) aplicada a series económicas y financieras.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="UNR.jpg?v=20270101" alt="Logo UNR" /></span>
+                <span class="ledger-title" data-i18n="edu_degree">Licenciatura en Economía — UNR</span>
+              </div>
+              <span class="ledger-period">2020 – 2025</span>
+            </div>
+            <p class="ledger-desc" data-i18n="edu_degree_desc">
+              Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica,
+              microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis cuantitativo
+              con Python y herramientas estadísticas orientadas a la evaluación empírica de agregados y mercados.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo org-logo--dark"><img src="CSR.png?v=20270101" alt="Logo Colegio San Ramón Nonato" /></span>
+                <span class="ledger-title" data-i18n="edu_school">Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato</span>
+              </div>
+              <span class="ledger-period">2014 – 2018</span>
+            </div>
+            <p class="ledger-desc" data-i18n="edu_school_desc">
+              Educación secundaria con orientación económica y contable, consolidando desde etapas tempranas el orden
+              documental, la lectura de estados contables básicos y el razonamiento cuantitativo aplicado a organizaciones.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="capacitacion" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_cap">Capacitación Especializada</span></h2>
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="BCR.png?v=20270101" alt="Logo Bolsa de Comercio de Rosario" /></span>
+                <span class="ledger-title" data-i18n="cap_bcr">Programa de Formación — Bolsa de Comercio de Rosario (BCR)</span>
+              </div>
+              <span class="ledger-period">May. – Nov. 2025</span>
+            </div>
+            <p class="ledger-desc" data-i18n="cap_bcr_desc">
+              Cursado y aprobación de las tres etapas del programa con foco en mercados de capitales, instrumentos
+              derivados, estrategias de cobertura, dinámica de comercialización de granos y ganadería, finanzas
+              cuantitativas y esquemas de finanzas estructuradas y securitización.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="CONAE.png?v=20270101" alt="Logo CONAE" /></span>
+                <span class="ledger-title" data-i18n="cap_conae">Taller de Creación de Negocios en Economías del Espacio — CONAE</span>
+              </div>
+              <span class="ledger-period">Ago. – Nov. 2025</span>
+            </div>
+            <p class="ledger-desc" data-i18n="cap_conae_desc">
+              Taller orientado a vincular los fundamentos científicos y tecnológicos del entorno espacial, la arquitectura
+              y componentes de los sistemas espaciales, la historia del sector en Argentina y el paradigma New Space con
+              la construcción de iniciativas viables. Integra nociones de política y derecho espacial, exploración de
+              mercado, segmentación de clientes, diseño de Business Model Canvas, definición de MVP, estrategias de
+              pricing y proyección de flujo de fondos.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="rosental.png?v=20270101" alt="Logo Rosental Inversiones" /></span>
+                <span class="ledger-title" data-i18n="cap_rosental">Programa de Formación en Mercados de Capitales — Rosental Inversiones &amp; BCR</span>
+              </div>
+              <span class="ledger-period">Abr. – May. 2025</span>
+            </div>
+            <p class="ledger-desc" data-i18n="cap_rosental_desc">
+              Capacitación integral sobre mercados primarios y secundarios, operatoria de derivados, financiamiento PyME,
+              valuación y análisis de renta fija y renta variable, fondos comunes de inversión, fideicomisos y procesos de
+              <em>backoffice</em> bursátil.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="BCR.png?v=20270101" alt="Logo Bolsa de Comercio de Rosario" /></span>
+                <span class="ledger-title" data-i18n="cap_grains">Comercialización de granos — Bolsa de Comercio de Rosario</span>
+              </div>
+              <span class="ledger-period">Sept. 2022</span>
+            </div>
+            <p class="ledger-desc" data-i18n="cap_grains_desc">
+              Curso certificado en comercialización agroindustrial con foco en cadenas de granos, formación de precios,
+              estándares de calidad, contratos, logística y mecanismos de operación del mercado físico y a término.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="idiomas" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_lang">Idiomas</span></h2>
+        <div class="ledger-list">
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="goethe.png?v=20270101" alt="Logo Goethe-Institut Rosario" /></span>
+                <span class="ledger-title" data-i18n="lang_de">Alemán B1 — Goethe-Institut Rosario</span>
+              </div>
+              <span class="ledger-period">2018 – 2021</span>
+            </div>
+            <p class="ledger-desc" data-i18n="lang_de_desc">
+              Formación en idioma alemán con nivel B1 acreditado en el marco institucional de Goethe-Institut Rosario,
+              con comprensión lectora, redacción estructurada e intercambio en contextos académicos y profesionales.
+            </p>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-header">
+              <div class="ledger-identity">
+                <span class="org-logo"><img src="aricana.jpg?v=20270101" alt="Logo Aricana / Cambridge Assessment English" /></span>
+                <span class="ledger-title" data-i18n="lang_en">Inglés B2 — Cambridge Assessment English (ECCE) · Aricana</span>
+              </div>
+              <span class="ledger-period">2019</span>
+            </div>
+            <p class="ledger-desc" data-i18n="lang_en_desc">
+              Certificación internacional B2 mediante Examination for the Certificate of Competency in English (ECCE,
+              Cambridge University Press &amp; Assessment), respaldada por formación en Aricana, con solvencia para
+              bibliografía técnica, reportes económicos y documentación en inglés.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="proyectos" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_projects">Proyectos</span></h2>
+        <div class="grid-1">
+          <article class="card" data-open-tab="investigaciones">
+            <div>
+              <div class="card-top">
+                <span class="card-title" data-i18n="card_inv_title">Investigaciones</span>
+                <span class="badge" data-i18n="badge_inv">Python · Exploración de Datos</span>
+              </div>
+              <p data-i18n="card_inv_desc">
+                Síntesis de las investigaciones desarrolladas a lo largo de la Licenciatura en Economía y la Maestría en
+                Minería de Datos, integrando exploración de datos, metodología econométrica, archivos PDF y scripts
+                reproducibles en Python.
+              </p>
+            </div>
+            <span class="card-cta" data-i18n="go_page">Ir a la página</span>
+          </article>
+
+          <article class="card" data-open-tab="nasa">
+            <div>
+              <div class="card-top">
+                <span class="card-title" data-i18n="card_nasa_title">Hackatón NASA Space Apps</span>
+                <span class="badge">2026</span>
+              </div>
+              <p data-i18n="card_nasa_desc">
+                Participando dentro del equipo Tronador, se compitió a nivel local e internacional ante la creación de un
+                simulador de hábitat de supervivencia en Marte.
+              </p>
+            </div>
+            <span class="card-cta" data-i18n="go_page">Ir a la página</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="contacto" class="section-panel">
+        <h2 class="section-title"><span data-i18n="sec_contact">Contacto</span></h2>
+        <div class="contact-grid">
+          <div class="contact-tile">
+            <div class="contact-label"><span data-i18n="lbl_email">Email</span></div>
+            <div class="contact-value"><a href="mailto:estebanbergia22@hotmail.com">estebanbergia22@hotmail.com</a></div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-label"><span data-i18n="lbl_phone">Teléfono</span></div>
+            <div class="contact-value">3413100601</div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-label"><span>LinkedIn</span></div>
+            <div class="contact-value"><a href="https://www.linkedin.com/in/esteban-bergia/" target="_blank" rel="noopener noreferrer">linkedin.com/in/esteban-bergia</a></div>
+          </div>
+          <div class="contact-tile">
+            <div class="contact-label"><span data-i18n="lbl_location">Ubicación</span></div>
+            <div class="contact-value" data-i18n="val_location">Rosario, Santa Fe, Argentina</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VISTA INTERNA DE PESTAÑAS (NO DE NAVEGADOR) -->
+    <div id="projectWorkspace" class="project-workspace" aria-live="polite">
+      <div class="workspace-topbar">
+        <button type="button" class="btn-back" id="btnBackPortfolio" data-i18n="btn_back">← Volver al portafolio</button>
+        <div class="project-tabs" role="tablist" aria-label="Pestañas de proyectos">
+          <button type="button" class="project-tab-btn" data-tab="investigaciones" data-i18n="card_inv_title">Investigaciones</button>
+          <button type="button" class="project-tab-btn" data-tab="nasa" data-i18n="card_nasa_title">Hackatón NASA Space Apps</button>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 1: INVESTIGACIONES -->
+      <article class="project-article" id="tab-investigaciones">
+        <div class="card-top">
+          <span class="badge" data-i18n="badge_inv">Python · Exploración de Datos</span>
+          <span class="ledger-period">UNR · UTN</span>
+        </div>
+        <h1 data-i18n="card_inv_title">Investigaciones</h1>
+        <p>
+          Apartado unificado que reúne las investigaciones realizadas durante la Licenciatura en Economía (UNR) y la
+          Maestría en Minería de Datos (UTN), junto con la exploración continua de datos en Python sobre series
+          macroeconómicas, mercados financieros, derivados y cadenas agroindustriales.
+        </p>
+        <p>
+          El repositorio está estructurado para alojar resúmenes ejecutivos, especificaciones econométricas,
+          archivos PDF, auditorías de calidad de datos y scripts reproducibles en Python (con apoyo complementario en
+          R cuando el problema lo requiera).
+        </p>
+      </article>
+
+      <!-- PESTAÑA 2: NASA SPACE APPS (ENFOQUE INFORMATIVO Y PERSONAL) -->
+      <article class="project-article" id="tab-nasa">
+        <div class="info-kicker">PARTICIPACIÓN EN CERTAMEN INTERNACIONAL · ROSARIO 2026</div>
+        <h1>NASA Space Apps: La hackatón a nivel global</h1>
+
+        <div class="info-meta">
+          <span>Participante: <strong>Esteban Mario Bergia</strong></span>
+          <span>·</span>
+          <span>Equipo: <strong>Tronador</strong></span>
+          <span>·</span>
+          <span>Sede local: <strong>UCEL, Rosario</strong></span>
+        </div>
+
+        <div class="info-highlight">
+          <div>
+            <div class="info-highlight-label">Acceso interactivo</div>
+            <div class="info-highlight-title">Probar el Simulador ARCADIA en el navegador</div>
+            <p>
+              Cobertura escrita en <em>La Capital</em> (14 de diciembre de 2026) y entorno interactivo desarrollado por el equipo.
+            </p>
+          </div>
+          <div class="info-actions">
+            <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer" class="btn-simulator-cta">Probar Simulador ARCADIA ↗</a>
+            <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer" class="btn-secondary-link">Nota en La Capital</a>
+          </div>
+        </div>
+
+        <figure class="team-photo-card" data-lightbox-src="Tronador.jpeg?v=20270101" data-lightbox-caption="Integrantes del equipo Tronador en el marco del NASA Space Apps Challenge 2026 (Rosario). Nombres, de izquierda a derecha: Gabriel Porta, Máximo Liberati, Juan Cruz Espaziano, Nicolás Di Santo, Octavio Bentivegna y Esteban Bergia">
+          <img src="Tronador.jpeg?v=20270101" alt="Integrantes del equipo Tronador — NASA Space Apps Challenge 2026" onerror="this.style.display='none'" />
+          <figcaption class="team-photo-caption">
+            Integrantes del equipo Tronador en el marco del NASA Space Apps Challenge 2026 (Rosario). Nombres, de izquierda a derecha: Gabriel Porta, Máximo Liberati, Juan Cruz Espaziano, Nicolás Di Santo, Octavio Bentivegna y Esteban Bergia.
+          </figcaption>
+        </figure>
+
+        <div class="info-layout">
+          <div class="info-body">
+            <p>
+              Mi participación en el <strong>NASA Space Apps Challenge 2026</strong> integró el equipo <strong>Tronador</strong>
+              en la sede de Rosario (UCEL), instancia en la que dos equipos locales obtuvieron nominación global en un
+              certamen con presencia en más de 500 ciudades. Desde mi perfil en economía y análisis cuantitativo, el
+              aporte se centró en estructurar supuestos, validar coherencia de escenarios y comunicar el alcance del
+              desarrollo frente a jurados y medios.
+            </p>
+            <p>
+              El eje técnico del proyecto se materializó en el Simulador ARCADIA (Junior Astronaut Mission Trainer),
+              una aplicación web interactiva concebida para acercar la planificación de misiones y la supervivencia en
+              Marte mediante escenarios guiados, cartografía de Arcadia Planitia apoyada en referencias de NASA Mars
+              Trek y la representación operativa de la Tronador Base.
+            </p>
+            <p>
+              Más allá del prototipo, el valor del certamen radicó en el cruce disciplinario —economía, análisis de
+              datos, desarrollo y diseño— y en la capacidad de traducir datos abiertos en una experiencia comprensible
+              tanto para evaluadores técnicos como para el público general. La ficha oficial del equipo en el portal
+              del hackathon documenta el encuadre del desafío y los integrantes del proyecto.
+            </p>
+
+            <div class="resource-links">
+              <a href="https://maximolibe.github.io/Tronador-Nasa-Challenge/" target="_blank" rel="noopener noreferrer" class="btn-simulator-cta">Simulador ARCADIA ↗</a>
+              <a href="https://www.lacapital.com.ar/la-ciudad/dos-equipos-estudiantes-rosario-compiten-conocer-la-base-la-nasa-cabo-canaveral-n10297215.html" target="_blank" rel="noopener noreferrer">Nota en La Capital</a>
+              <a href="https://www.spaceappschallenge.org/2026/find-a-team/tronador1/?tab=details" target="_blank" rel="noopener noreferrer">Ficha oficial NASA Space Apps</a>
+            </div>
+          </div>
+
+          <aside class="info-sidebar">
+            <div class="video-card-compact">
+              <div class="video-card-header">
+                <span>Telefe Rosario</span>
+                <a href="http://www.youtube.com/watch?v=_ZKO_Sm93KE" target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+              <div class="video-embed video-embed--compact">
+                <iframe
+                  id="nasaVideoFrame"
+                  data-src="https://www.youtube.com/embed/_ZKO_Sm93KE?enablejsapi=1"
+                  src=""
+                  title="Talento local rumbo a la NASA | TELEFE ROSARIO"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="media-grid--3">
+          <figure class="media-thumb" data-lightbox-src="arcadia1.png?v=20270101" data-lightbox-caption="Simulador ARCADIA — Captura 1">
+            <img src="arcadia1.png?v=20270101" alt="Captura 1 del Simulador ARCADIA" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="media-thumb" data-lightbox-src="arcadia2.png?v=20270101" data-lightbox-caption="Simulador ARCADIA — Captura 2">
+            <img src="arcadia2.png?v=20270101" alt="Captura 2 del Simulador ARCADIA" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="media-thumb" data-lightbox-src="arcadia3.png?v=20270101" data-lightbox-caption="Simulador ARCADIA — Captura 3">
+            <img src="arcadia3.png?v=20270101" alt="Captura 3 del Simulador ARCADIA" onerror="this.style.display='none'" />
+          </figure>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- VISOR MODAL PARA AMPLIAR IMÁGENES -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <div class="lightbox-dialog">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button type="button" class="lightbox-close" id="lightboxClose">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      es: {
+        nav_about: "Sobre mí",
+        nav_exp: "Experiencia",
+        nav_edu: "Formación",
+        nav_projects: "Proyectos",
+        btn_contact: "Contactar",
+        hero_eyebrow: "ECONOMÍA · MERCADOS · PYTHON Y DATOS",
+        hero_desc: "Licenciado en Economía (UNR) y maestrando en Minería de Datos (UTN), con experiencia como operador bursátil en Creva y formación principal en Python para análisis estadístico, exploración de datos, mercados de capitales y flujos reproducibles (con apoyo complementario en R).",
+        hero_location: "Rosario, Santa Fe, Argentina · Python · Mercados · Minería de Datos",
+        sec_exp: "Experiencia",
+        exp_role: "Operador Bursátil — Creva",
+        exp_date: "Ene. 2026 – Actualidad",
+        exp_desc: "Ejecución, seguimiento y control operativo en mercados financieros; análisis continuo de cotizaciones, profundidad de mercado, liquidez intradiaria y gestión disciplinada de órdenes bajo criterios estrictos de administración del riesgo, trazabilidad de operaciones y coordinación con mesas y áreas de soporte.",
+        sec_edu: "Formación Académica",
+        edu_master: "Maestría en Minería de Datos — UTN",
+        edu_master_date: "2026 – Actualidad",
+        edu_master_desc: "Formación de posgrado en la Universidad Tecnológica Nacional orientada a la exploración avanzada de datos, preprocesamiento de grandes volúmenes de información, aprendizaje estadístico, validación de modelos y programación analítica en Python (con apoyo complementario en R) aplicada a series económicas y financieras.",
+        edu_degree: "Licenciatura en Economía — UNR",
+        edu_degree_desc: "Carrera de grado en la Universidad Nacional de Rosario con sólida base en teoría macroeconómica, microeconomía, finanzas corporativas, política monetaria, econometría aplicada y análisis cuantitativo con Python y herramientas estadísticas orientadas a la evaluación empírica de agregados y mercados.",
+        edu_school: "Bachiller en Economía y Administración — EESOPI N.º 3086 Colegio San Ramón Nonato",
+        edu_school_desc: "Educación secundaria con orientación económica y contable, consolidando desde etapas tempranas el orden documental, la lectura de estados contables básicos y el razonamiento cuantitativo aplicado a organizaciones.",
+        sec_cap: "Capacitación Especializada",
+        cap_bcr: "Programa de Formación — Bolsa de Comercio de Rosario (BCR)",
+        cap_bcr_desc: "Cursado y aprobación de las tres etapas del programa con foco en mercados de capitales, instrumentos derivados, estrategias de cobertura, dinámica de comercialización de granos y ganadería, finanzas cuantitativas y esquemas de finanzas estructuradas y securitización.",
+        cap_conae: "Taller de Creación de Negocios en Economías del Espacio — CONAE",
+        cap_conae_desc: "Taller orientado a vincular los fundamentos científicos y tecnológicos del entorno espacial, la arquitectura y componentes de los sistemas espaciales, la historia del sector en Argentina y el paradigma New Space con la construcción de iniciativas viables. Integra nociones de política y derecho espacial, exploración de mercado, segmentación de clientes, diseño de Business Model Canvas, definición de MVP, estrategias de pricing y proyección de flujo de fondos.",
+        cap_rosental: "Programa de Formación en Mercados de Capitales — Rosental Inversiones & BCR",
+        cap_rosental_desc: "Capacitación integral sobre mercados primarios y secundarios, operatoria de derivados, financiamiento PyME, valuación y análisis de renta fija y renta variable, fondos comunes de inversión, fideicomisos y procesos de backoffice bursátil.",
+        cap_grains: "Comercialización de granos — Bolsa de Comercio de Rosario",
+        cap_grains_desc: "Curso certificado en comercialización agroindustrial con foco en cadenas de granos, formación de precios, estándares de calidad, contratos, logística y mecanismos de operación del mercado físico y a término.",
+        sec_lang: "Idiomas",
+        lang_de: "Alemán B1 — Goethe-Institut Rosario",
+        lang_de_desc: "Formación en idioma alemán con nivel B1 acreditado en el marco institucional de Goethe-Institut Rosario, con comprensión lectora, redacción estructurada e intercambio en contextos académicos y profesionales.",
+        lang_en: "Inglés B2 — Cambridge Assessment English (ECCE) · Aricana",
+        lang_en_desc: "Certificación internacional B2 mediante Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment), respaldada por formación en Aricana, con solvencia para bibliografía técnica, reportes económicos y documentación en inglés.",
+        sec_projects: "Proyectos",
+        card_inv_title: "Investigaciones",
+        badge_inv: "Python · Exploración de Datos",
+        card_inv_desc: "Síntesis de las investigaciones desarrolladas a lo largo de la Licenciatura en Economía y la Maestría en Minería de Datos, integrando exploración de datos, metodología econométrica, archivos PDF y scripts reproducibles en Python.",
+        card_nasa_title: "Hackatón NASA Space Apps",
+        card_nasa_desc: "Participando dentro del equipo Tronador, se compitió a nivel local e internacional ante la creación de un simulador de hábitat de supervivencia en Marte.",
+        go_page: "Ir a la página",
+        btn_back: "← Volver al portafolio",
+        sec_contact: "Contacto",
+        lbl_email: "Email",
+        lbl_phone: "Teléfono",
+        lbl_location: "Ubicación",
+        val_location: "Rosario, Santa Fe, Argentina"
+      },
+      en: {
+        nav_about: "About",
+        nav_exp: "Experience",
+        nav_edu: "Education",
+        nav_projects: "Projects",
+        btn_contact: "Contact",
+        hero_eyebrow: "ECONOMICS · MARKETS · PYTHON & DATA",
+        hero_desc: "B.Sc. in Economics (UNR) and M.Sc. candidate in Data Mining (UTN), with experience as a market trader at Creva and primary training in Python for statistical analysis, data exploration, capital markets, and reproducible workflows (with complementary R support).",
+        hero_location: "Rosario, Santa Fe, Argentina · Python · Markets · Data Mining",
+        sec_exp: "Experience",
+        exp_role: "Market Trader — Creva",
+        exp_date: "Jan. 2026 – Present",
+        exp_desc: "Trade execution, monitoring, and operational control in financial markets; continuous quote review, order-book depth, intraday liquidity tracking, and disciplined order management under strict risk governance, auditability, and desk coordination.",
+        sec_edu: "Education",
+        edu_master: "M.Sc. in Data Mining — UTN",
+        edu_master_date: "2026 – Present",
+        edu_master_desc: "Graduate program at Universidad Tecnológica Nacional focused on advanced data exploration, large-scale preprocessing, statistical learning, model validation, and analytical programming in Python (with complementary R support) applied to economic and financial series.",
+        edu_degree: "B.Sc. in Economics — UNR",
+        edu_degree_desc: "Undergraduate degree at Universidad Nacional de Rosario with strong foundations in macroeconomic theory, microeconomics, corporate finance, monetary policy, applied econometrics, and quantitative analysis in Python.",
+        edu_school: "High School Diploma in Economics & Administration — EESOPI No. 3086 Colegio San Ramón Nonato",
+        edu_school_desc: "Secondary education with an economics and accounting track, building early rigor in documentation, basic financial statements, and quantitative reasoning for organizations.",
+        sec_cap: "Specialized Training",
+        cap_bcr: "Training Program — Bolsa de Comercio de Rosario (BCR)",
+        cap_bcr_desc: "Completion of all three program stages covering capital markets, derivatives, hedging strategies, grain and livestock commercialization dynamics, quantitative finance, and structured finance / securitization.",
+        cap_conae: "Business Creation Workshop in Space Economies — CONAE",
+        cap_conae_desc: "Workshop connecting the scientific and technological foundations of the space environment, space system architecture and components, Argentina's space sector history, and the New Space paradigm with viable venture design.",
+        cap_rosental: "Capital Markets Training Program — Rosental Inversiones & BCR",
+        cap_rosental_desc: "Comprehensive training across primary and secondary markets, derivatives trading, SME financing, fixed-income and equity analysis, mutual funds, trusts, and exchange back-office workflows.",
+        cap_grains: "Grain Marketing — Bolsa de Comercio de Rosario",
+        cap_grains_desc: "Certified agribusiness course covering grain value chains, price discovery, quality standards, contracts, logistics, and cash/futures market execution.",
+        sec_lang: "Languages",
+        lang_de: "German B1 — Goethe-Institut Rosario",
+        lang_de_desc: "German language training at B1 level within Goethe-Institut Rosario, supporting reading comprehension, structured writing, and academic or professional exchange.",
+        lang_en: "English B2 — Cambridge Assessment English (ECCE) · Aricana",
+        lang_en_desc: "International B2 certification via Examination for the Certificate of Competency in English (ECCE, Cambridge University Press & Assessment), supported by coursework at Aricana.",
+        sec_projects: "Projects",
+        card_inv_title: "Research",
+        badge_inv: "Python · Data Exploration",
+        card_inv_desc: "Overview of research carried out across the B.Sc. in Economics and M.Sc. in Data Mining, combining data exploration, econometric methodology, PDFs, and reproducible Python scripts.",
+        card_nasa_title: "NASA Space Apps Hackathon",
+        card_nasa_desc: "Competing on Team Tronador at local and international levels to build a Mars survival habitat simulator.",
+        go_page: "Go to page",
+        btn_back: "← Back to portfolio",
+        sec_contact: "Contact",
+        lbl_email: "Email",
+        lbl_phone: "Phone",
+        lbl_location: "Location",
+        val_location: "Rosario, Santa Fe, Argentina"
+      }
+    };
+
+    const btnEs = document.getElementById("btn-es");
+    const btnEn = document.getElementById("btn-en");
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      btnEs.classList.toggle("active", lang === "es");
+      btnEn.classList.toggle("active", lang === "en");
+    }
+
+    btnEs.addEventListener("click", () => setLanguage("es"));
+    btnEn.addEventListener("click", () => setLanguage("en"));
+
+    const portfolioView = document.getElementById("portfolioView");
+    const projectWorkspace = document.getElementById("projectWorkspace");
+    const tabButtons = document.querySelectorAll(".project-tab-btn");
+    const articles = document.querySelectorAll(".project-article");
+    const nasaVideoFrame = document.getElementById("nasaVideoFrame");
+
+    function stopYoutubeVideo() {
+      if (nasaVideoFrame) {
+        nasaVideoFrame.src = "";
+      }
+    }
+
+    function openProjectTab(tabKey) {
+      portfolioView.classList.add("hidden-view");
+      projectWorkspace.classList.add("active");
+      tabButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabKey));
+      articles.forEach((art) => art.classList.toggle("active", art.id === `tab-${tabKey}`));
+
+      if (tabKey === "nasa" && nasaVideoFrame) {
+        nasaVideoFrame.src = nasaVideoFrame.dataset.src;
+      } else {
+        stopYoutubeVideo();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeProjectTab(targetSectionId) {
+      stopYoutubeVideo();
+      projectWorkspace.classList.remove("active");
+      portfolioView.classList.remove("hidden-view");
+      if (targetSectionId) {
+        const el = document.getElementById(targetSectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    document.querySelectorAll("[data-open-tab]").forEach((card) => {
+      card.addEventListener("click", () => openProjectTab(card.dataset.openTab));
+    });
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => openProjectTab(btn.dataset.tab));
+    });
+
+    document.getElementById("btnBackPortfolio").addEventListener("click", () => closeProjectTab("proyectos"));
+    document.getElementById("brandHome").addEventListener("click", (e) => {
+      e.preventDefault();
+      closeProjectTab("sobre-mi");
+    });
+
+    document.querySelectorAll("[data-nav-section]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (projectWorkspace.classList.contains("active")) {
+          e.preventDefault();
+          closeProjectTab(link.dataset.navSection);
+        }
+      });
+    });
+
+    /* Visor modal de imágenes */
+    const lightboxOverlay = document.getElementById("lightboxOverlay");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll("[data-lightbox-src]").forEach((el) => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.dataset.lightboxSrc;
+        lightboxImg.alt = el.dataset.lightboxCaption || "";
+        lightboxCaption.textContent = el.dataset.lightboxCaption || "";
+        lightboxOverlay.classList.add("active");
+      });
+    });
+
+    function closeLightbox() {
+      lightboxOverlay.classList.remove("active");
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxOverlay.addEventListener("click", (e) => {
+      if (e.target === lightboxOverlay) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightboxOverlay.classList.contains("active")) closeLightbox();
+    });
+
+    const scrollProgress = document.getElementById("scrollProgress");
+    const spotlight = document.getElementById("spotlight");
+    let pointer = { x: -9999, y: -9999 };
+
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+      scrollProgress.style.width = pct + "%";
+    }, { passive: true });
+
+    window.addEventListener("pointermove", (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      spotlight.style.left = e.clientX + "px";
+      spotlight.style.top = e.clientY + "px";
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".section-panel").forEach((el) => observer.observe(el));
+
+    const canvas = document.getElementById("dataGridCanvas");
+    const ctx = canvas.getContext("2d");
+    let width, height, nodes;
+
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(54, Math.floor((width * height) / 34000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35
+      }));
+    }
+
+    function drawCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        ctx.fillStyle = "rgba(15, 41, 82, 0.36)";
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 145) {
+            ctx.strokeStyle = `rgba(37, 99, 235, ${0.15 * (1 - dist / 145)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawCanvas);
+    }
+
+    initCanvas();
+    drawCanvas();
+    window.addEventListener("resize", initCanvas);
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esteban Mario Bergia | Economía, Mercados y Exploración de Datos</title>
+  <style>
+    :root {
+      --azul-barra: #0f2952;
+      --azul-marino: #13294b;
+      --azul-acento: #2563eb;
+      --azul-claro: #dbeafe;
+      --crema: #f7f3ea;
+      --crema-oscuro: #eae2d0;
+      --blanco: #ffffff;
+      --texto: #0f172a;
+      --texto-suave: #475569;
+      --borde: rgba(15, 41, 82, 0.15);
+      --sombra: 0 18px 42px -18px rgba(15, 41, 82, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.09), transparent 42%),
+        radial-gradient(circle at 90% 18%, rgba(234, 226, 208, 0.9), transparent 50%),
+        linear-gradient(180deg, var(--crema) 0%, var(--blanco) 42%, var(--crema) 100%);
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--azul-barra), var(--azul-acento), #60a5fa, var(--crema-oscuro));
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.55);
+      transition: width 0.08s linear;
+    }
+
+    .fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.52;
+    }
+
+    .cursor-spotlight {
+      position: fixed;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.13) 0%, rgba(247, 243, 234, 0) 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .top-stripe {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--azul-barra);
+      padding-top: 4px;
+      box-shadow: 0 6px 24px rgba(15, 41, 82, 0.12);
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--borde);
+      padding: 14px clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      color: var(--azul-marino);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      font-size: 1rem;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .brand::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: var(--azul-acento);
+      transition: width 0.25s ease;
+    }
+
+    .brand:hover::after { width: 100%; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      position: relative;
+      text-decoration: none;
+      color: var(--texto-suave);
+      font-size: 0.96rem;
+      font-weight: 500;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--azul-marino);
+      transform: translateY(-1px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--borde);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--blanco);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--texto-suave);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--azul-marino);
+      color: var(--blanco);
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--azul-marino);
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-contact:hover {
+      background: var(--azul-acento);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(19, 41, 75, 0.22);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) 72px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(36px, 5vw, 60px);
+    }
+
+    .hero-editorial {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.72fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+      padding: clamp(8px, 1.5vw, 20px) 0;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--azul-acento);
+      margin-bottom: 14px;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--texto);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .hero-desc {
+      margin: 22px 0 12px;
+      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+      line-height: 1.65;
+      color: var(--texto-suave);
+      max-width: 64ch;
+    }
+
+    .hero-location {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--azul-marino);
+      font-weight: 600;
+    }
+
+    .hero-photo-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--crema-oscuro);
+      border: 3px solid var(--blanco);
+      box-shadow: 0 24px 48px -18px rgba(15, 41, 82, 0.35);
+      aspect-ratio: 4 / 5;
+      max-height: 540px;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 16%;
+      display: block;
+    }
+
+    .section-panel {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .section-panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--crema-oscuro);
+      color: var(--azul-marino);
+      font-size: 1.42rem;
+    }
+
+    .ledger-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ledger-row {
+      padding: 24px 8px;
+      border-bottom: 1px solid rgba(15, 41, 82, 0.14);
+      transition: background 0.22s ease, padding-left 0.22s ease;
+    }
+
+    .ledger-row:last-child { border-bottom: 0; }
+    .ledger-row:hover {
+      background: rgba(255, 255, 255, 0.68);
+      padding-left: 16px;
+    }
+
+    .ledger-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .ledger-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .org-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      box-shadow: 0 6px 16px -10px rgba(15, 41, 82, 0.35);
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .org-logo--dark { background: #0f2952; }
+
+    .org-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .ledger-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--azul-marino);
+      line-height: 1.3;
+    }
+
+    .ledger-period {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--texto-suave);
+      white-space: nowrap;
+    }
+
+    .ledger-desc {
+      margin: 12px 0 0 66px;
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--texto-suave);
+      max-width: 112ch;
+    }
+
+    .grid-1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 243, 234, 0.96) 100%);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 12px 28px -20px rgba(15, 41, 82, 0.28);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--azul-acento);
+      box-shadow: 0 18px 34px rgba(15, 41, 82, 0.15);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--azul-marino);
+      font-size: 1.16rem;
+    }
+
+    .badge {
+      background: var(--azul-claro);
+      color: var(--azul-marino);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .card-cta {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--azul-acento);
+    }
+
+    .project-workspace {
+      display: none;
+      flex-direction: column;
+      gap: 28px;
+      scroll-margin-top: 96px;
+    }
+
+    .project-workspace.active { display: flex; }
+
+    .workspace-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--crema-oscuro);
+    }
+
+    .btn-back {
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      color: var(--azul-marino);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--azul-marino);
+      color: var(--blanco);
+    }
+
+    .project-tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-tab-btn {
+      border: 1px solid var(--borde);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--azul-marino);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .project-tab-btn.active {
+      background: var(--azul-acento);
+      border-color: var(--azul-acento);
+      color: var(--blanco);
+    }
+
+    .project-article {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--borde);
+      border-radius: 22px;
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: var(--sombra);
+      display: none;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .project-article.active { display: flex; }
+
+    .project-article h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.8rem, 3vw, 2.6rem);
       color: var(--azul-marino);
     }
